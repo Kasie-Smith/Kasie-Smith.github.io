@@ -12,13 +12,13 @@ window.PORTFOLIO_PROJECTS = [
     video: "", playUrl: "", repoUrl: "", tools: ["Unreal Engine 5.8.2", "Blueprints", "3D environment and materials"]
   },
   {
-    id: "echoes-aethalgard", title: "Echoes of Aethalgard", category: "Environment · world building", filters: ["environment"], status: "Explorable environment", engine: "Unreal Engine 5.6–5.8", duration: "Course project · production timeline to confirm",cover: "assets/images/HighresScreenshot00024.png", coverAlt: "Placeholder for Echoes of Aethalgard environment screenshot",
+    id: "echoes-aethalgard", title: "Echoes of Aethalgard", category: "Environment · world building", filters: ["environment"], status: "Explorable environment", engine: "Unreal Engine 5.6–5.8", duration: "Independent environment development project",cover: "assets/images/HighresScreenshot00024.png", coverAlt: "Placeholder for Echoes of Aethalgard environment screenshot",
     summary: "A large outdoor world built for exploration, focused on environment design, terrain, materials, and creating a sense of place across a broad playable space.",
-    role: "Environment development and world building. Add the precise asset, terrain, material, and gameplay responsibilities you want employers to assess.",
+    role: "Independently developed a large-scale outdoor environment in Unreal Engine 5. My work included landscape development, terrain shaping, environmental layout, foliage placement, material implementation, and creating explorable spaces with distinct natural landmarks.",
     challenge: "Building and presenting a large environment so its scale, routes, landmarks, and visual changes are legible to a player.",
     approach: "Developed and iterated on the world in Unreal Engine. The available project notes describe a total world footprint of approximately 75,414 × 75,414 Unreal units and a playable area around 55,000 × 55,000 units.",
     features: ["Large outdoor environment", "Terrain and landscape development", "Exploration routes and landmarks", "Environment materials and scene dressing"],
-    result: "An explorable Unreal Engine environment. Add the current flythrough and final screenshots to demonstrate the finished areas and visual direction.",
+    result: "Created a large explorable environment featuring forested paths, water features, varied terrain, and natural landmarks. The world provides a foundation for continued environment development and interactive gameplay.",
     
 gallery: [
   {
