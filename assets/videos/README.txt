@@ -1,0 +1,1 @@
+Add compressed MP4 or WebM project footage here. Then update the corresponding `video` property in ../js/projects.js. For hosted videos, use the provider's embed URL. Do not link a demo until it is actually playable.

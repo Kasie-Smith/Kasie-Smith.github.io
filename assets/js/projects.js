@@ -1,0 +1,47 @@
+/* Edit this file to add media and update links. Keep claims tied to work you can show. */
+window.PORTFOLIO_PROJECTS = [
+  {
+    id: "forgotten-sanctum", title: "Forgotten Sanctum", category: "Blueprint gameplay · level design", filters: ["environment", "blueprint"], status: "Independent prototype", engine: "Unreal Engine 5.8.2", duration: "Accelerated production · approximately six weeks", cover: "assets/images/forgotten-sanctum-cover.svg", coverAlt: "Placeholder for Forgotten Sanctum gameplay capture",
+    summary: "An independently developed nine-room timed puzzle prototype. The player explores a connected sequence of rooms, solves room-specific challenges, collects items, and works toward the exit.",
+    role: "Sole developer for the prototype: designed and built the level, implemented core puzzle and progression logic, created the interface flow, and iterated on the playable experience.",
+    challenge: "Making room progression, puzzle completion, and the timer communicate clearly while keeping the experience playable across a multi-room level.",
+    approach: "Built and tested the experience in Unreal Engine, then iterated on room transitions, collision, objective presentation, and completion logic. Add a Blueprint graph and gameplay clip here to document the exact implementation.",
+    features: ["Nine-room level layout", "Room timer and completion transitions", "Puzzle interaction and objective flow", "Collectibles and victory state", "Pause and objectives menus", "Custom emissive PBR material work"],
+    result: "Completed prototype with a start-to-finish level flow, room timers, puzzle completion logic, menus, collectibles, and an exit/victory state.",
+    gallery: [{src:"assets/images/forgotten-sanctum-cover.svg",alt:"Forgotten Sanctum gameplay image placeholder",caption:"Replace with the strongest in-game image"},{src:"assets/images/blueprint-placeholder.svg",alt:"Blueprint screenshot placeholder",caption:"Add a readable timer or room progression Blueprint"},{src:"assets/images/process-placeholder.svg",alt:"Development comparison placeholder",caption:"Add an early-to-final room comparison"}],
+    video: "", playUrl: "", repoUrl: "", tools: ["Unreal Engine 5.8.2", "Blueprints", "3D environment and materials"]
+  },
+  {
+    id: "echoes-aethalgard", title: "Echoes of Aethalgard", category: "Environment · world building", filters: ["environment"], status: "Explorable environment", engine: "Unreal Engine 5.6–5.8", duration: "Course project · production timeline to confirm", cover: "assets/images/echoes-cover.svg", coverAlt: "Placeholder for Echoes of Aethalgard environment screenshot",
+    summary: "A large outdoor world built for exploration, focused on environment design, terrain, materials, and creating a sense of place across a broad playable space.",
+    role: "Environment development and world building. Add the precise asset, terrain, material, and gameplay responsibilities you want employers to assess.",
+    challenge: "Building and presenting a large environment so its scale, routes, landmarks, and visual changes are legible to a player.",
+    approach: "Developed and iterated on the world in Unreal Engine. The available project notes describe a total world footprint of approximately 75,414 × 75,414 Unreal units and a playable area around 55,000 × 55,000 units.",
+    features: ["Large outdoor environment", "Terrain and landscape development", "Exploration routes and landmarks", "Environment materials and scene dressing"],
+    result: "An explorable Unreal Engine environment. Add the current flythrough and final screenshots to demonstrate the finished areas and visual direction.",
+    gallery: [{src:"assets/images/echoes-cover.svg",alt:"Echoes of Aethalgard environment image placeholder",caption:"Replace with a panoramic in-game view"},{src:"assets/images/echoes-cover.svg",alt:"Second Echoes environment image placeholder",caption:"Add a second distinct region or landmark"},{src:"assets/images/process-placeholder.svg",alt:"World development comparison placeholder",caption:"Add landscape or blockout-to-final comparison"}],
+    video: "", playUrl: "", repoUrl: "", tools: ["Unreal Engine 5.6–5.8", "Landscape tools", "Materials and environment art"]
+  },
+  {
+    id: "biohazard-section-2319", title: "Biohazard: Section 2319", category: "Team project · environment integration", filters: ["environment", "blueprint"], status: "Team prototype", engine: "Unreal Engine 5.8.1", duration: "Team project · October–December 2026", cover: "assets/images/biohazard-cover.svg", coverAlt: "Placeholder for Biohazard: Section 2319 cave environment screenshot",
+    summary: "A cooperative team prototype set across five rooms in a cave network on an island. My work centered on environment production, integration, and helping the combined level function as a playable experience.",
+    role: "My contributions: modeled and integrated Rooms 4 and 5, Tunnels 4 and 5, and both crawlspaces; updated collision and corrected tunnel lips; sculpted the island landscape and ocean boundary; created a door texture; connected room spawners; integrated and tested selected damage and guard-progression Blueprint logic.",
+    challenge: "Combining separately developed environment and gameplay work while keeping rooms, tunnels, collisions, spawns, and progression connected in one Unreal level.",
+    approach: "Worked across integration branches, checked merged work in-engine, addressed collision and traversal problems, connected room spawners, and helped wire the entrance guard death report into the progression manager. The project was developed by a team; player controls, UI, virus AI, and other systems were contributed by teammates.",
+    features: ["Five-room cave layout with crawlspace connections", "Environment modeling, landscape, and collision work", "Room spawner placement and configuration", "Door texture and material setup", "Selected damage and entrance-guard progression fixes", "Git LFS and branch-based integration workflow"],
+    result: "An integrated team prototype with a five-room environment and connected gameplay systems. Add current footage to show the state of the build you’re comfortable presenting.",
+    gallery: [{src:"assets/images/biohazard-cover.svg",alt:"Biohazard cave environment image placeholder",caption:"Replace with a cave room or exterior screenshot"},{src:"assets/images/blueprint-placeholder.svg",alt:"Progression Blueprint placeholder",caption:"Add only a graph that clearly shows your contribution"},{src:"assets/images/process-placeholder.svg",alt:"Environment integration comparison placeholder",caption:"Show a room or tunnel before and after integration"}],
+    video: "", playUrl: "", repoUrl: "", tools: ["Unreal Engine 5.8.1", "3ds Max", "Blueprints", "Git and Git LFS"]
+  },
+  {
+    id: "textureforge", title: "TextureForge", category: "Tool development · technical art", filters: ["tools"], status: "In development", engine: "Tool concept / prototype", duration: "In development · timeline to add", cover: "assets/images/textureforge-placeholder.svg", coverAlt: "Placeholder for actual TextureForge interface",
+    summary: "A texture-generation and editing tool project intended to make common PBR map workflows easier to control. This showcase is explicitly marked in development; planned functions are not represented as completed features.",
+    role: "Product concept and tool development. Add screenshots and identify the parts that are implemented, tested, and still planned.",
+    challenge: "Turning a diffuse source into a practical, editable material workflow while keeping each generated map understandable and controllable.",
+    approach: "The project goal includes generating and editing PBR maps such as roughness, ambient occlusion, emissive, normal, and packed ORM outputs. Update this list as implementation changes; only label a feature complete when you can demonstrate it.",
+    features: ["Planned: source texture import and palette controls", "Planned: editable PBR map generation", "Planned: UV-aware workflow support", "Current build and completed features: add verified details"],
+    result: "In development. Add the actual interface, before-and-after examples, and a short demonstration once available.",
+    gallery: [{src:"assets/images/textureforge-placeholder.svg",alt:"TextureForge interface placeholder",caption:"Replace with an actual screenshot of the current tool"},{src:"assets/images/process-placeholder.svg",alt:"Texture comparison placeholder",caption:"Add source and generated maps only after verified"}],
+    video: "", playUrl: "", repoUrl: "", tools: ["Tooling and texture workflows · implementation details to add"]
+  }
+];

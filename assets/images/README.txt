@@ -1,0 +1,1 @@
+Replace the labeled SVG files with real project captures when ready. Update matching paths in index.html and assets/js/projects.js. Do not publish placeholder SVGs as if they were actual game screenshots.
