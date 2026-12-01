@@ -14,3 +14,69 @@
 @media(max-width:600px){body{font-size:15px}.hero{min-height:610px;align-items:flex-start;padding-top:5rem}.hero-art{inset:0;opacity:.5}.hero-copy{max-width:100%}h1{font-size:clamp(3rem,14vw,4.7rem)}.hero-intro{font-size:1rem}.scroll-cue{display:none}.proof-strip{margin:0;border-left:0;border-right:0;padding:1.1rem .5rem;gap:.65rem;justify-content:space-evenly}.proof-strip div{display:block;text-align:center}.proof-strip strong{display:block;margin-bottom:.25rem}.proof-strip span{font-size:.58rem}.proof-strip i{height:24px}.section{padding:4.3rem 1rem}.section-heading h2,.about-copy h2{font-size:2.6rem}.project-grid{grid-template-columns:1fr}.project-cover{aspect-ratio:16/9}.project-card-copy{padding:1.1rem}.project-overline{font-size:.55rem}.capability-grid{grid-template-columns:1fr}.capability{min-height:0;padding:1.4rem}.breakdown-grid{grid-template-columns:1fr}.breakdown-card:last-child{grid-column:auto}.tool-feature{grid-template-columns:1fr}.tool-art{min-height:240px}.tool-mini-grid{grid-template-columns:1fr}.tool-mini-grid>div{padding:.8rem 1rem}.about-facts{grid-template-columns:1fr}.about-facts>div:first-child{grid-column:auto}.contact-section{display:block;padding:3rem 1rem}.contact-actions{margin-top:1.5rem}.site-footer{padding:1.4rem 1rem;flex-wrap:wrap}.site-footer p{order:3;width:100%}.case-hero{height:280px}.case-columns{grid-template-columns:1fr;gap:.5rem;padding:1.3rem 0}.case-lead{display:block}.case-actions{margin-top:1.2rem}.case-gallery{grid-template-columns:1fr 1fr}.case-modal{width:96vw}.case-body{padding:0 1rem 2rem}.case-title{left:1rem}.lightbox figure{padding:3.4rem 2.8rem 1rem}.lightbox-prev{left:.3rem}.lightbox-next{right:.3rem}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}.project-card,.capability,.breakdown-card,.tool-feature,.about-copy{opacity:1;transform:none}}
 section[id],article[id],a[id]{scroll-margin-top:92px}.skill-jump{display:flex;flex-wrap:wrap;gap:.5rem;margin:-1rem 0 1.2rem}.skill-jump a{padding:.4rem .65rem;border:1px solid var(--line);color:#a7b8bf;font:400 .62rem var(--mono)}.skill-jump a:hover{border-color:var(--cyan);color:var(--cyan)}.project-text-link{display:inline-flex;background:none;border:0;padding:0;cursor:pointer;font:600 .76rem var(--sans)}.play-teaser{font:500 .58rem var(--mono);letter-spacing:.04em;color:var(--lime);text-align:center}
+
+/* Portfolio visual refresh */
+
+:root {
+  --bg: #101614;
+  --panel: #18211e;
+  --panel-2: #24372e;
+  --ink: #f4f4ee;
+  --muted: #b8c6bc;
+  --subtle: #84978a;
+  --line: #394b41;
+  --cyan: #d8b57b;
+  --cyan-2: #f1d9a9;
+  --lime: #8bcca7;
+}
+
+body {
+  background: var(--bg);
+}
+
+.site-header {
+  background: rgba(16, 22, 20, 0.94);
+}
+
+/* Make the actual game environment visible */
+
+.hero-art {
+  opacity: 1;
+  mask-image: none;
+}
+
+.hero-art img {
+  filter: brightness(0.95) saturate(1.05);
+}
+
+.hero-grid {
+  background:
+    linear-gradient(
+      90deg,
+      #101614 0%,
+      rgba(16, 22, 20, 0.94) 24%,
+      rgba(16, 22, 20, 0.45) 48%,
+      transparent 85%
+    ),
+    linear-gradient(
+      0deg,
+      #101614 0%,
+      transparent 26%
+    );
+}
+
+@media (max-width: 850px) {
+  .hero-grid {
+    background:
+      linear-gradient(
+        90deg,
+        rgba(16, 22, 20, 0.94),
+        rgba(16, 22, 20, 0.5)
+      ),
+      linear-gradient(
+        0deg,
+        #101614,
+        transparent 35%
+      );
+  }
+}
