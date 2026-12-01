@@ -19,7 +19,20 @@ window.PORTFOLIO_PROJECTS = [
     approach: "Developed and iterated on the world in Unreal Engine. The available project notes describe a total world footprint of approximately 75,414 × 75,414 Unreal units and a playable area around 55,000 × 55,000 units.",
     features: ["Large outdoor environment", "Terrain and landscape development", "Exploration routes and landmarks", "Environment materials and scene dressing"],
     result: "An explorable Unreal Engine environment. Add the current flythrough and final screenshots to demonstrate the finished areas and visual direction.",
-    gallery: [{src:"assets/images/echoes-cover.svg",alt:"Echoes of Aethalgard environment image placeholder",caption:"Replace with a panoramic in-game view"},{src:"assets/images/echoes-cover.svg",alt:"Second Echoes environment image placeholder",caption:"Add a second distinct region or landmark"},{src:"assets/images/process-placeholder.svg",alt:"World development comparison placeholder",caption:"Add landscape or blockout-to-final comparison"}],
+    
+gallery: [
+  {
+    src: "assets/images/HighresScreenshot00024.png",
+    alt: "Echoes of Aethalgard lake environment",
+    caption: "Lake and surrounding landscape"
+  },
+  {
+    src: "assets/images/HighresScreenshot00027.png",
+    alt: "Echoes of Aethalgard forest environment",
+    caption: "Forest path and foliage"
+  }
+],
+,alt:"Echoes of Aethalgard environment image placeholder",caption:"Replace with a panoramic in-game view"},{src:"assets/images/echoes-cover.svg",alt:"Second Echoes environment image placeholder",caption:"Add a second distinct region or landmark"},{src:"assets/images/process-placeholder.svg",alt:"World development comparison placeholder",caption:"Add landscape or blockout-to-final comparison"}],
     video: "", playUrl: "", repoUrl: "", tools: ["Unreal Engine 5.6–5.8", "Landscape tools", "Materials and environment art"]
   },
   {
