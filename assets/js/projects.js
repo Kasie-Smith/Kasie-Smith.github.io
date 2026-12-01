@@ -32,7 +32,7 @@ gallery: [
     caption: "Forest path and foliage"
   }
 ],
-,alt:"Echoes of Aethalgard environment image placeholder",caption:"Replace with a panoramic in-game view"},{src:"assets/images/echoes-cover.svg",alt:"Second Echoes environment image placeholder",caption:"Add a second distinct region or landmark"},{src:"assets/images/process-placeholder.svg",alt:"World development comparison placeholder",caption:"Add landscape or blockout-to-final comparison"}],
+
     video: "", playUrl: "", repoUrl: "", tools: ["Unreal Engine 5.6–5.8", "Landscape tools", "Materials and environment art"]
   },
   {
