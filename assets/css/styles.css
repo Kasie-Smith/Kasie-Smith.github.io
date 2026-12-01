@@ -15,52 +15,8 @@
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}.project-card,.capability,.breakdown-card,.tool-feature,.about-copy{opacity:1;transform:none}}
 section[id],article[id],a[id]{scroll-margin-top:92px}.skill-jump{display:flex;flex-wrap:wrap;gap:.5rem;margin:-1rem 0 1.2rem}.skill-jump a{padding:.4rem .65rem;border:1px solid var(--line);color:#a7b8bf;font:400 .62rem var(--mono)}.skill-jump a:hover{border-color:var(--cyan);color:var(--cyan)}.project-text-link{display:inline-flex;background:none;border:0;padding:0;cursor:pointer;font:600 .76rem var(--sans)}.play-teaser{font:500 .58rem var(--mono);letter-spacing:.04em;color:var(--lime);text-align:center}
 
-/* Portfolio visual refresh */
 
-:root {
-  --bg: #101614;
-  --panel: #18211e;
-  --panel-2: #24372e;
-  --ink: #f4f4ee;
-  --muted: #b8c6bc;
-  --subtle: #84978a;
-  --line: #394b41;
-  --cyan: #d8b57b;
-  --cyan-2: #f1d9a9;
-  --lime: #8bcca7;
-}
-
-body {
-  background: var(--bg);
-}
-
-.site-header {
-  background: rgba(16, 22, 20, 0.94);
-}
-
-/* Make the actual game environment visible */
-
-.hero-art {
-  opacity: 1;
-  mask-image: none;
-}
-
-.hero-art img {
-  filter: brightness(0.95) saturate(1.05);
-}
-
-.hero-grid {
-  background:
-    linear-gradient(
-      90deg,
-      #101614 0%,
-      rgba(16, 22, 20, 0.94) 24%,
-      rgba(16, 22, 20, 0.45) 48%,
-      transparent 85%
-  
-/* ==========================================
-   MIDNIGHT VIOLET — PORTFOLIO THEME
-   ========================================== */
+/* MIDNIGHT VIOLET THEME */
 
 :root {
   --bg: #090B14;
@@ -82,14 +38,8 @@ html, body {
 
 .site-header {
   background: rgba(9, 11, 20, 0.94);
-  border-bottom: 1px solid #303149;
+  border-bottom-color: #303149;
 }
-
-.primary-nav a:hover {
-  color: #A78BFA;
-}
-
-/* Hero environment */
 
 .hero-art {
   opacity: 1;
@@ -105,8 +55,8 @@ html, body {
     linear-gradient(
       90deg,
       #090B14 0%,
-      rgba(9, 11, 20, 0.94) 20%,
-      rgba(9, 11, 20, 0.45) 48%,
+      rgba(9,11,20,0.94) 20%,
+      rgba(9,11,20,0.45) 48%,
       transparent 85%
     ),
     linear-gradient(
@@ -116,41 +66,33 @@ html, body {
     );
 }
 
-/* Modern headline */
-
 .hero h1 {
   font-family: "Segoe UI", Arial, sans-serif;
   font-weight: 800;
   line-height: 1.06;
-  letter-spacing: -0.05em;
 }
 
 .hero h1 em {
   font-family: inherit;
-  font-weight: 800;
   font-style: normal;
+  font-weight: 800;
   color: #A78BFA;
 }
-
-/* Buttons */
 
 .button-primary {
   background: #8B5CF6;
   border-color: #8B5CF6;
-  color: #FFFFFF;
+  color: white;
 }
 
 .button-primary:hover {
   background: #A78BFA;
 }
 
-.button-quiet,
-.button-outline {
-  background: rgba(23, 24, 43, 0.7);
+.button-quiet, .button-outline {
+  background: rgba(23,24,43,0.7);
   border-color: #555375;
 }
-
-/* Cards and panels */
 
 .proof-strip {
   background: #17182B;
@@ -158,7 +100,7 @@ html, body {
 }
 
 .project-card {
-  background: linear-gradient(150deg, #17182B, #10121F);
+  background: linear-gradient(150deg,#17182B,#10121F);
   border-color: #303149;
 }
 
@@ -167,78 +109,28 @@ html, body {
 }
 
 .capability,
-.tool-mini-grid > div {
-  background: #121525;
-}
-
-.capability:hover {
-  background: #1D2038;
-}
-
+.tool-mini-grid > div,
 .breakdown-card,
 .tool-feature {
   background: #121525;
-  border-color: #303149;
 }
 
 .contact-section {
-  background: linear-gradient(110deg, #17182B, #090B14);
+  background: linear-gradient(110deg,#17182B,#090B14);
   border-color: #303149;
 }
 
-.card-status {
-  background: rgba(9, 11, 20, 0.9);
-  border-color: #8B5CF6;
-  color: #C4B5FD;
-}
-
-.hero-tags span,
-.cap-tags span {
-  border-color: rgba(139, 92, 246, 0.4);
-  color: #C4B5FD;
-}
-
-/* Mobile readability */
-
-@media (max-width: 850px) {
-  .primary-nav {
-    background: #121525;
-  }
-
+@media (max-width:850px) {
   .hero-grid {
     background:
       linear-gradient(
         90deg,
-        rgba(9, 11, 20, 0.95),
-        rgba(9, 11, 20, 0.5)
+        rgba(9,11,20,0.95),
+        rgba(9,11,20,0.5)
       ),
       linear-gradient(
         0deg,
         #090B14,
-        transparent 35%
-      );
-  }
-}
-
-    ),
-    linear-gradient(
-      0deg,
-      #101614 0%,
-      transparent 26%
-    );
-}
-
-@media (max-width: 850px) {
-  .hero-grid {
-    background:
-      linear-gradient(
-        90deg,
-        rgba(16, 22, 20, 0.94),
-        rgba(16, 22, 20, 0.5)
-      ),
-      linear-gradient(
-        0deg,
-        #101614,
         transparent 35%
       );
   }
