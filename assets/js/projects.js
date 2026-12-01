@@ -12,7 +12,7 @@ window.PORTFOLIO_PROJECTS = [
     video: "", playUrl: "", repoUrl: "", tools: ["Unreal Engine 5.8.2", "Blueprints", "3D environment and materials"]
   },
   {
-    id: "echoes-aethalgard", title: "Echoes of Aethalgard", category: "Environment · world building", filters: ["environment"], status: "Explorable environment", engine: "Unreal Engine 5.6–5.8", duration: "Course project · production timeline to confirm", cover: "assets/images/echoes-cover.svg", coverAlt: "Placeholder for Echoes of Aethalgard environment screenshot",
+    id: "echoes-aethalgard", title: "Echoes of Aethalgard", category: "Environment · world building", filters: ["environment"], status: "Explorable environment", engine: "Unreal Engine 5.6–5.8", duration: "Course project · production timeline to confirm",cover: "assets/images/HighresScreenshot00024.png", coverAlt: "Placeholder for Echoes of Aethalgard environment screenshot",
     summary: "A large outdoor world built for exploration, focused on environment design, terrain, materials, and creating a sense of place across a broad playable space.",
     role: "Environment development and world building. Add the precise asset, terrain, material, and gameplay responsibilities you want employers to assess.",
     challenge: "Building and presenting a large environment so its scale, routes, landmarks, and visual changes are legible to a player.",
