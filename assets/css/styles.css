@@ -57,6 +57,169 @@ body {
       rgba(16, 22, 20, 0.94) 24%,
       rgba(16, 22, 20, 0.45) 48%,
       transparent 85%
+  
+/* ==========================================
+   MIDNIGHT VIOLET — PORTFOLIO THEME
+   ========================================== */
+
+:root {
+  --bg: #090B14;
+  --panel: #121525;
+  --panel-2: #17182B;
+  --ink: #F5F3FF;
+  --muted: #B9BDCF;
+  --subtle: #858AA5;
+  --line: #303149;
+  --cyan: #8B5CF6;
+  --cyan-2: #A78BFA;
+  --lime: #67D9F5;
+}
+
+html, body {
+  background: #090B14;
+  color: #F5F3FF;
+}
+
+.site-header {
+  background: rgba(9, 11, 20, 0.94);
+  border-bottom: 1px solid #303149;
+}
+
+.primary-nav a:hover {
+  color: #A78BFA;
+}
+
+/* Hero environment */
+
+.hero-art {
+  opacity: 1;
+  mask-image: none;
+}
+
+.hero-art img {
+  filter: brightness(0.95) saturate(1.08);
+}
+
+.hero-grid {
+  background:
+    linear-gradient(
+      90deg,
+      #090B14 0%,
+      rgba(9, 11, 20, 0.94) 20%,
+      rgba(9, 11, 20, 0.45) 48%,
+      transparent 85%
+    ),
+    linear-gradient(
+      0deg,
+      #090B14,
+      transparent 30%
+    );
+}
+
+/* Modern headline */
+
+.hero h1 {
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-weight: 800;
+  line-height: 1.06;
+  letter-spacing: -0.05em;
+}
+
+.hero h1 em {
+  font-family: inherit;
+  font-weight: 800;
+  font-style: normal;
+  color: #A78BFA;
+}
+
+/* Buttons */
+
+.button-primary {
+  background: #8B5CF6;
+  border-color: #8B5CF6;
+  color: #FFFFFF;
+}
+
+.button-primary:hover {
+  background: #A78BFA;
+}
+
+.button-quiet,
+.button-outline {
+  background: rgba(23, 24, 43, 0.7);
+  border-color: #555375;
+}
+
+/* Cards and panels */
+
+.proof-strip {
+  background: #17182B;
+  border-color: #303149;
+}
+
+.project-card {
+  background: linear-gradient(150deg, #17182B, #10121F);
+  border-color: #303149;
+}
+
+.project-card:hover {
+  border-color: #8B5CF6;
+}
+
+.capability,
+.tool-mini-grid > div {
+  background: #121525;
+}
+
+.capability:hover {
+  background: #1D2038;
+}
+
+.breakdown-card,
+.tool-feature {
+  background: #121525;
+  border-color: #303149;
+}
+
+.contact-section {
+  background: linear-gradient(110deg, #17182B, #090B14);
+  border-color: #303149;
+}
+
+.card-status {
+  background: rgba(9, 11, 20, 0.9);
+  border-color: #8B5CF6;
+  color: #C4B5FD;
+}
+
+.hero-tags span,
+.cap-tags span {
+  border-color: rgba(139, 92, 246, 0.4);
+  color: #C4B5FD;
+}
+
+/* Mobile readability */
+
+@media (max-width: 850px) {
+  .primary-nav {
+    background: #121525;
+  }
+
+  .hero-grid {
+    background:
+      linear-gradient(
+        90deg,
+        rgba(9, 11, 20, 0.95),
+        rgba(9, 11, 20, 0.5)
+      ),
+      linear-gradient(
+        0deg,
+        #090B14,
+        transparent 35%
+      );
+  }
+}
+
     ),
     linear-gradient(
       0deg,
