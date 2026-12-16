@@ -7,9 +7,9 @@
   <meta name="description" content="Kasie Smith — Unreal Engine environment design, level design, Blueprint gameplay, and technical art portfolio.">
   <title>Kasie Smith | Unreal Engine Game Development</title>
   <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/css/styles.css">
-  <script defer src="assets/js/projects.js?v=20261203-2"></script>
-  <script defer src="assets/js/main.js"></script>
+  <link rel="stylesheet" href="assets/css/styles.css?v=portfolio-expansion-1">
+  <script defer src="assets/js/projects.js?v=portfolio-expansion-1"></script>
+  <script defer src="assets/js/main.js?v=portfolio-expansion-1"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -17,7 +17,7 @@
     <a class="brand" href="#home" aria-label="Kasie Smith home"><span class="brand-mark">KS</span><span>KASIE SMITH</span></a>
     <button class="menu-toggle" aria-expanded="false" aria-controls="primary-nav"><span></span><span></span><span></span><b class="sr-only">Open navigation</b></button>
     <nav id="primary-nav" class="primary-nav" aria-label="Main navigation">
-      <a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#tools">Tools</a><a href="#about">About</a><a href="#resume">Resume</a><a class="nav-contact" href="#contact">Contact</a>
+      <a href="#projects">Projects</a><a href="#modeling">3D Art</a><a href="#concept-art">Concept Art</a><a href="#skills">Skills</a><a href="#tools">Tools</a><a href="#about">About</a><a href="#resume">Resume</a><a class="nav-contact" href="#contact">Contact</a>
     </nav>
   </header>
 
@@ -44,13 +44,26 @@
     </section>
 
     <section class="proof-strip" aria-label="Portfolio focus">
-      <div><strong>04</strong><span>Featured projects</span></div><i></i><div><strong>UE5</strong><span>Primary engine</span></div><i></i><div><strong>Build</strong><span>Test · solve · refine</span></div>
+      <div><strong>05</strong><span>Featured projects</span></div><i></i><div><strong>UE5</strong><span>Primary engine</span></div><i></i><div><strong>Build</strong><span>Test · solve · refine</span></div>
     </section>
 
     <section class="section projects-section" id="projects">
-      <div class="section-heading"><div><p class="eyebrow">SELECTED WORK</p><h2>Built to be <em>experienced.</em></h2></div><p class="section-note">Independent prototypes, a large explorable world, a team project, and a tool in development. Each page explains my part and the work behind it.</p></div>
-      <div class="project-filters" role="group" aria-label="Filter projects"><button class="filter active" data-filter="all">All work</button><button class="filter" data-filter="environment">Environment</button><button class="filter" data-filter="blueprint">Blueprints</button><button class="filter" data-filter="tools">Tools</button></div>
+      <div class="section-heading"><div><p class="eyebrow">SELECTED WORK</p><h2>Built to be <em>experienced.</em></h2></div><p class="section-note">Independent game prototypes, an explorable world, 3D assets, a team project, and production tools. Each case study explains my role and the work behind it.</p></div>
+      <div class="project-filters" role="group" aria-label="Filter projects"><button class="filter active" data-filter="all">All work</button><button class="filter" data-filter="environment">Environment</button><button class="filter" data-filter="blueprint">Blueprints</button><button class="filter" data-filter="modeling">3D Modeling</button><button class="filter" data-filter="tools">Tools</button></div>
       <div class="project-grid" id="project-grid" aria-live="polite"></div>
+    </section>
+
+    <section class="section artwork-section" id="modeling">
+      <div class="section-heading"><div><p class="eyebrow">3D MODELING &amp; TECHNICAL ART</p><h2>Designed to <em>move.</em></h2></div><p class="section-note">From mechanical forms to texture development, I build assets with their next production stages in mind.</p></div>
+      <article class="model-feature">
+        <button class="model-preview" data-open-project="skorvex" aria-label="Explore Skorvex"><img loading="lazy" src="assets/images/Skorvex-Turntable-0000.png" alt="Skorvex mechanical scorpion model"><span>EXPLORE THE MODEL ↗</span></button>
+        <div class="model-copy"><p class="eyebrow">MECHANICAL CREATURE · WORK IN PROGRESS</p><h3>Skorvex</h3><p>A mechanical scorpion built from articulated components, with separate hinges and joints designed for a future rigging workflow.</p><div class="cap-tags"><span>Hard-surface modeling</span><span>UV mapping</span><span>Texturing</span><span>Mechanical articulation</span></div><button class="button button-primary" data-open-project="skorvex">Explore Skorvex ↗</button></div>
+      </article>
+    </section>
+
+    <section class="section artwork-section" id="concept-art">
+      <div class="section-heading"><div><p class="eyebrow">CONCEPT ART &amp; VISUAL DEVELOPMENT</p><h2>Where ideas <em>take shape.</em></h2></div><p class="section-note">Character and creature concepts that establish visual identity before the next stage of production. Select an image to examine it in detail.</p></div>
+      <div class="concept-grid" id="concept-grid" aria-label="Concept art gallery"></div>
     </section>
 
     <section class="section capability-section" id="skills">

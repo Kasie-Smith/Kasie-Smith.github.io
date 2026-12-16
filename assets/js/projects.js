@@ -109,3 +109,34 @@ caption: "Forest path and foliage"
     video: "", playUrl: "", repoUrl: "", tools: ["Tooling and texture workflows · implementation details to add"]
   }
 ];
+
+
+// Portfolio expansion: model showcase and independent concept art gallery.
+window.PORTFOLIO_PROJECTS.push({
+  id: "skorvex", title: "Skorvex", category: "3D modeling · technical art", filters: ["modeling"],
+  status: "Model showcase · rigging planned", engine: "3D asset development", duration: "Independent model project",
+  cover: "assets/images/Skorvex-Turntable-0000.png", coverAlt: "Skorvex mechanical scorpion model",
+  summary: "A mechanical scorpion model built from separate articulated components, with dedicated texture work and a turntable presentation. Its construction anticipates future rigging and animation.",
+  role: "Responsible for mechanical modeling, component design, UV preparation, texture development and the model presentation.",
+  challenge: "Create a mechanical creature with a coherent visual identity while preserving individual moving components for future articulation.",
+  approach: "Designed the hinges, limbs, pincers and segmented tail as distinct components. Organized texture development by body region and prepared the model for later rigging.",
+  features: ["Separate mechanical components", "UV and texture development", "Dedicated diffuse maps by component", "Rendered turntable presentation", "Rigging and animation planned"],
+  result: "A textured model with a rendered turntable and component-level texture breakdown. Functional rigging and a playable demonstration are future milestones.",
+  gallery: [
+    {src:"assets/images/Skorvex-Turntable-0000.png",alt:"Skorvex turntable frame 0000",caption:"Model render · frame 0000"},
+    {src:"assets/images/Skorvex-Turntable-0029.png",alt:"Skorvex turntable frame 0029",caption:"Model render · frame 0029"},
+    {src:"assets/images/Skorvex-Turntable-0060.png",alt:"Skorvex turntable frame 0060",caption:"Model render · frame 0060"},
+    {src:"assets/images/Skorvex-Turntable-0120.png",alt:"Skorvex turntable frame 0120",caption:"Model render · frame 0120"},
+    {src:"assets/images/Skorvex-Arm-Diffuse.png",alt:"Arm diffuse texture",caption:"Arm · diffuse map",kind:"texture"},
+    {src:"assets/images/Skorvex-Hinge-Diffuse.png",alt:"Hinge diffuse texture",caption:"Hinge · diffuse map",kind:"texture"},
+    {src:"assets/images/Skorvex-Leg-Diffuse.png",alt:"Leg diffuse texture",caption:"Leg · diffuse map",kind:"texture"},
+    {src:"assets/images/Skorvex-Pinchers-Diffuse.png",alt:"Pincer diffuse texture",caption:"Pincers · diffuse map",kind:"texture"},
+    {src:"assets/images/Skorvex-Stringer-Diffuse.png",alt:"Stinger diffuse texture",caption:"Stinger · diffuse map",kind:"texture"}
+  ],
+  video: "assets/videos/Skorvex-Turntable-Animation.mp4", videoHeading: "360° model turntable", playUrl: "", repoUrl: "", isArt: true,
+  tools: ["3D modeling", "UV mapping", "Texture development"]
+});
+window.PORTFOLIO_CONCEPT_ART = [
+  {src:"assets/images/LimuEmuConceptArt.png",alt:"LIMU EMU concept artwork",caption:"LIMU EMU · Character concept"},
+  {src:"assets/images/ScrapbeakConceptArt%20(1).png",alt:"Scrapbeak concept artwork",caption:"Scrapbeak · Creature concept"}
+];
