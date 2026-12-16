@@ -98,15 +98,62 @@ caption: "Forest path and foliage"
     video: "", playUrl: "", repoUrl: "", tools: ["Unreal Engine 5.8.1", "3ds Max", "Blueprints", "Git and Git LFS"]
   },
   {
-    id: "textureforge", title: "TextureForge", category: "Tool development · technical art", filters: ["tools"], status: "In development", engine: "Tool concept / prototype", duration: "In development · timeline to add", cover: "assets/images/textureforge-placeholder.svg", coverAlt: "Placeholder for actual TextureForge interface",
-    summary: "A texture-generation and editing tool project intended to make common PBR map workflows easier to control. This showcase is explicitly marked in development; planned functions are not represented as completed features.",
-    role: "Product concept and tool development. Add screenshots and identify the parts that are implemented, tested, and still planned.",
-    challenge: "Turning a diffuse source into a practical, editable material workflow while keeping each generated map understandable and controllable.",
-    approach: "The project goal includes generating and editing PBR maps such as roughness, ambient occlusion, emissive, normal, and packed ORM outputs. Update this list as implementation changes; only label a feature complete when you can demonstrate it.",
-    features: ["Planned: source texture import and palette controls", "Planned: editable PBR map generation", "Planned: UV-aware workflow support", "Current build and completed features: add verified details"],
-    result: "In development. Add the actual interface, before-and-after examples, and a short demonstration once available.",
-    gallery: [{src:"assets/images/textureforge-placeholder.svg",alt:"TextureForge interface placeholder",caption:"Replace with an actual screenshot of the current tool"},{src:"assets/images/process-placeholder.svg",alt:"Texture comparison placeholder",caption:"Add source and generated maps only after verified"}],
-    video: "", playUrl: "", repoUrl: "", tools: ["Tooling and texture workflows · implementation details to add"]
+    "id": "textureforge",
+    "title": "TextureForge",
+    "category": "Tool development · technical art",
+    "filters": [
+      "tools"
+    ],
+    "status": "v2.4 · working prototype",
+    "engine": "Browser-based material studio",
+    "duration": "Independent tool development · ongoing",
+    "cover": "assets/images/textureforge/workspace.png",
+    "coverAlt": "TextureForge material map workspace",
+    "summary": "A browser-based PBR material studio designed to turn a single diffuse texture into an editable set of material maps. TextureForge combines procedural image analysis, selective material editing, and a resolution-independent export workflow for game asset production.",
+    "role": "Created and iterated on the TextureForge tool concept, user workflow, interface, and feature requirements to address practical material-development needs in my game art projects.",
+    "challenge": "A diffuse image contains color and shading, but does not directly describe real surface geometry or material properties. The goal is to infer useful maps while giving artists control over local exceptions, depth, emissive regions, and output.",
+    "approach": "The v2.4 implementation uses JavaScript and Canvas image processing, color clustering, connected-region tracing, and per-map selection masks. Linked height, normal, and ambient occlusion generation share a structural depth field. Export uses tiled rendering in a Web Worker with OffscreenCanvas, separating export from interactive previews.",
+    "features": [
+      "Single diffuse input with drag-and-drop import and reusable material profiles",
+      "Ten output types: base color, selection mask, roughness, height, normal, ambient occlusion, specular, emissive, metallic, and packed ORM",
+      "Independent material settings and live previews at selectable resolutions",
+      "Color-range detection and per-map inclusion and exclusion rules",
+      "Connected-region and matching-color selection, edge-aware brush, lasso, and local corrections",
+      "Diffuse recolor layers with optional emissive color synchronization",
+      "DirectX and OpenGL normal conventions; Unreal-compatible ORM channel packing",
+      "Native-resolution export or 8K, 4K, 2K, and 1K downscale presets; 8-bit PNG, ZIP, and supported-browser folder export",
+      "Background export with progress and cancellation controls",
+      "Future development: automatic UV unwrapping"
+    ],
+    "result": "A working prototype with an import, material, edit, and export workflow. Height and ambient occlusion are inferred rather than measured; local selection analysis is capped at 4K, and high-resolution export depends on available memory and browser support. Automatic UV unwrapping is not implemented in this version.",
+    "gallery": [
+      {
+        "src": "assets/images/textureforge/workspace.png",
+        "alt": "TextureForge material map workspace",
+        "caption": "Live material workspace — ten output types from a single door diffuse",
+        "kind": "texture"
+      },
+      {
+        "src": "assets/images/textureforge/editor.png",
+        "alt": "TextureForge smart selection and map editor",
+        "caption": "Smart editor — connected-region selection isolates the biohazard emblem for emissive editing",
+        "kind": "texture"
+      }
+    ],
+    "video": "",
+    "playUrl": "",
+    "repoUrl": "",
+    "isArt": true,
+    "tools": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Canvas 2D",
+      "Web Workers",
+      "OffscreenCanvas",
+      "Image processing",
+      "PBR workflows"
+    ]
   }
 ];
 

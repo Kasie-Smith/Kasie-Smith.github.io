@@ -190,3 +190,7 @@ html, body {
 .case-hero--art .case-hero-shade{background:linear-gradient(0deg,#0a1117,transparent 75%),linear-gradient(90deg,#090b14d9,transparent 70%)}
 @media(max-width:850px){.model-feature{grid-template-columns:1fr}.model-preview{min-height:0}}
 @media(max-width:600px){.concept-grid{grid-template-columns:1fr}.case-gallery--art{grid-template-columns:1fr}.model-preview img{max-height:340px}}
+
+/* TextureForge screenshot presentation */
+.tool-art:has(img[src*="textureforge/"]) img { object-fit: contain; opacity: 1; background: #101218; }
+.project-card[data-project="textureforge"] .project-cover img { object-fit: contain; background: #101218; }
