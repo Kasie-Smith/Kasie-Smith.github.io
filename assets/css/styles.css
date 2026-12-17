@@ -227,3 +227,7 @@ html, body {
 .technical-evidence-grid .breakdown-card:last-child{grid-column:auto}
 @media(max-width:700px){.technical-evidence-grid{grid-template-columns:1fr}.technical-evidence-card>.technical-evidence-copy{padding:1rem}}
 /* END TECHNICAL EVIDENCE */
+
+/* Arena Shooter: retain complete Blueprint screenshots for inspection. */
+.case-gallery--arena .gallery-tile img{object-fit:contain;background:#090b14;aspect-ratio:16/10}
+.technical-evidence-copy .arena-technical-link{margin-top:.5rem}

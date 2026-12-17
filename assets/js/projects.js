@@ -87,6 +87,66 @@ caption: "Forest path and foliage"
     video: "", playUrl: "", repoUrl: "", tools: ["Unreal Engine 5.6–5.8", "Landscape tools", "Materials and environment art"]
   },
   {
+    "id": "arena-shooter",
+    "title": "Arena Shooter",
+    "category": "Blueprint gameplay · combat systems",
+    "filters": [
+      "blueprint",
+      "environment"
+    ],
+    "status": "Course gameplay prototype",
+    "engine": "Unreal Engine 5",
+    "duration": "GAM-207 · August 2026",
+    "cover": "assets/images/arena-shooter/gameplay.jpg",
+    "coverAlt": "Skorvex model in an outdoor Unreal Engine arena with a health HUD",
+    "summary": "An arena shooter prototype focused on Blueprint-driven gameplay. The project combines player movement, combat, AI opponents, pickups, health and scoring within an outdoor test environment.",
+    "role": "Developed and tested Blueprint gameplay systems, including player movement and input, health and damage, scoring, pickups and the HUD. The prototype also incorporates AI opponents and arena combat.",
+    "challenge": "Coordinate movement, combat state, pickups and interface feedback so that interacting gameplay systems behave consistently during play.",
+    "approach": "Organized player logic into separate movement, jump, mouse-look, health and score sections. Used a shared pickup Blueprint with overlap events and specialized dash pickup logic to separate common behavior from individual power-ups. Tested the systems using Play In Editor.",
+    "features": [
+      "Player movement, jump and mouse-look",
+      "Health, damage and HUD feedback",
+      "Dash and health pickups",
+      "Shared pickup Blueprint and overlap handling",
+      "AI opponents and scoring",
+      "Outdoor gameplay test environment"
+    ],
+    "result": "A playable-in-editor course prototype. The recorded demonstration shows traversal, health changes, pickups and a score display. The accompanying Blueprint screenshots document the implementation during development.",
+    "gallery": [
+      {
+        "src": "assets/images/arena-shooter/gameplay.jpg",
+        "alt": "Outdoor arena with Skorvex and health HUD",
+        "caption": "In-engine arena preview · Skorvex and player health"
+      },
+      {
+        "src": "assets/images/arena-shooter/player-blueprint.png",
+        "alt": "Player character Blueprint event graph",
+        "caption": "Player character · movement, input, UI, scoring and health logic"
+      },
+      {
+        "src": "assets/images/arena-shooter/pickup-parent.png",
+        "alt": "Shared pickup Blueprint with overlap events",
+        "caption": "Shared pickup Blueprint · overlap handling and actor checks"
+      },
+      {
+        "src": "assets/images/arena-shooter/dash-pickup.png",
+        "alt": "Dash pickup Blueprint event graph",
+        "caption": "Dash pickup · power-up state and pickup visibility / collision logic"
+      }
+    ],
+    "video": "assets/videos/arena-shooter-gameplay.mp4",
+    "videoHeading": "Arena Shooter · recorded gameplay demonstration",
+    "videoOnly": true,
+    "playUrl": "",
+    "repoUrl": "",
+    "tools": [
+      "Unreal Engine 5",
+      "Blueprints",
+      "Unreal UMG",
+      "Play In Editor"
+    ]
+  },
+  {
     id: "biohazard-section-2319", title: "Biohazard: Section 2319", category: "Team project · environment integration", filters: ["environment", "blueprint"], status: "Team prototype", engine: "Unreal Engine 5.8.1", duration: "Team project · October–December 2026", cover: "assets/images/biohazard-cover.svg", coverAlt: "Placeholder for Biohazard: Section 2319 cave environment screenshot",
     summary: "A cooperative team prototype set across five rooms in a cave network on an island. My work centered on environment production, integration, and helping the combined level function as a playable experience.",
     role: "My contributions: modeled and integrated Rooms 4 and 5, Tunnels 4 and 5, and both crawlspaces; updated collision and corrected tunnel lips; sculpted the island landscape and ocean boundary; created a door texture; connected room spawners; integrated and tested selected damage and guard-progression Blueprint logic.",
