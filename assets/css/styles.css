@@ -194,3 +194,18 @@ html, body {
 /* TextureForge screenshot presentation */
 .tool-art:has(img[src*="textureforge/"]) img { object-fit: contain; opacity: 1; background: #101218; }
 .project-card[data-project="textureforge"] .project-cover img { object-fit: contain; background: #101218; }
+
+
+/* ABOUT SOFTWARE TOOLKIT */
+.software-toolkit{margin-top:2.5rem;padding-top:1.75rem;border-top:1px solid var(--line)}
+.software-toolkit h3{font-size:clamp(1.5rem,2.8vw,2.1rem);line-height:1.15;letter-spacing:-.035em;margin:0 0 .65rem}
+.software-intro{color:var(--muted);font-size:.88rem;max-width:650px;margin:0 0 1.25rem}
+.software-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
+.software-group{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:1rem 1.1rem}
+.software-group h4{font:600 .72rem var(--mono);color:var(--cyan-2);line-height:1.5;letter-spacing:.04em;text-transform:uppercase;margin:0 0 .8rem}
+.software-group ul{display:flex;flex-wrap:wrap;gap:.4rem;list-style:none;padding:0;margin:0}
+.software-group li{font-size:.77rem;color:var(--ink);background:var(--panel-2);border:1px solid var(--line);border-radius:5px;padding:.36rem .55rem;line-height:1.45;overflow-wrap:anywhere}
+.software-built{display:flex;align-items:center;flex-wrap:wrap;gap:.65rem 1rem;margin-top:.8rem;padding:1rem 1.1rem;border:1px solid var(--line);background:var(--panel);border-radius:10px}
+.software-built>span{font:500 .64rem var(--mono);color:var(--lime);letter-spacing:.06em}
+.software-built button{text-align:left;line-height:1.5}
+@media(max-width:600px){.software-grid{grid-template-columns:1fr}.software-toolkit{margin-top:1.8rem}}
