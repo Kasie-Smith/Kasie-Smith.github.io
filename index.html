@@ -7,7 +7,7 @@
   <meta name="description" content="Kasie Smith — Unreal Engine environment design, level design, Blueprint gameplay, and technical art portfolio.">
   <title>Kasie Smith | Unreal Engine Game Development</title>
   <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/css/styles.css?v=about-software-1">
+  <link rel="stylesheet" href="assets/css/styles.css?v=technical-breakdowns-1">
   <script defer src="assets/js/projects.js?v=textureforge-v24-1"></script>
   <script defer src="assets/js/main.js?v=portfolio-expansion-1"></script>
 </head>
@@ -68,7 +68,7 @@
 
     <section class="section capability-section" id="skills">
       <div class="section-heading"><div><p class="eyebrow">WHAT I BRING</p><h2>Art, systems, <em>and the bridge between.</em></h2></div><p class="section-note">I’m strongest where level flow, visual development, and interactive logic meet.</p></div>
-      <div class="skill-jump" aria-label="Jump to skill breakdowns"><a href="#environment-level-design">Environment & Level Design</a><a href="#blueprint-programming">Blueprint Programming</a><a href="#modeling-uv">3D Modeling & UV</a><a href="#pbr-materials">PBR Materials</a></div>
+      <div class="skill-jump" aria-label="Jump to skill breakdowns"><a href="#environment-level-design">Environment & Level Design</a><a href="#blueprint-programming">Blueprint Programming</a><a href="#modeling-uv">3D Modeling & UV</a><a href="#pbr-materials">PBR Materials</a><a href="#technical-work">Technical Breakdowns</a></div>
       <div class="capability-grid">
         <article class="capability" id="environment-level-design"><span class="cap-number">01</span><h3>Environment & level design</h3><p>World building, room layouts, player routing, landmarks, terrain, collision, and spaces designed around how people move through them.</p><div class="cap-tags"><span>World building</span><span>Blockout</span><span>Player flow</span><span>UE5</span></div></article>
         <article class="capability" id="blueprint-programming"><span class="cap-number">02</span><h3>Blueprint gameplay</h3><p>Interactive systems built and troubleshot in Unreal Blueprints, from puzzle states and timers to damage, doors, pickups, HUD connections, and progression.</p><div class="cap-tags"><span>Blueprints</span><span>Gameplay logic</span><span>UI integration</span><span>Debugging</span></div></article>
@@ -79,11 +79,56 @@
     </section>
 
     <section class="section technical-section" id="technical-work">
-      <div class="section-heading"><div><p class="eyebrow">PROCESS & BREAKDOWNS</p><h2>Show the <em>work behind the work.</em></h2></div><p class="section-note">Add your real Blueprint captures, UV layouts, and material comparisons here. Nothing is presented as completed until the supporting evidence is added.</p></div>
-      <div class="breakdown-grid">
-        <article class="breakdown-card"><div class="media-slot"><img src="assets/images/blueprint-placeholder.svg" alt="Placeholder for a readable Unreal Blueprint screenshot"><span class="slot-label">ADD BLUEPRINT CAPTURE</span></div><div><h3>Blueprint programming</h3><p>Use a cropped, readable graph with a short caption describing the event, key logic, and result in game.</p><code>assets/images/blueprint-*.webp</code></div></article>
-        <article class="breakdown-card"><div class="media-slot"><img src="assets/images/uv-placeholder.svg" alt="Placeholder for UV layout and texture maps"><span class="slot-label">ADD UV / TEXTURE BREAKDOWN</span></div><div><h3>Modeling, UVs & PBR</h3><p>Pair the UV layout with the finished textured asset. Add map labels only for maps actually used.</p><code>assets/images/uv-*.webp</code></div></article>
-        <article class="breakdown-card"><div class="media-slot"><img src="assets/images/process-placeholder.svg" alt="Placeholder for a before and after development comparison"><span class="slot-label">ADD BEFORE / AFTER</span></div><div><h3>Iteration & troubleshooting</h3><p>Show an early state next to the result, then note the issue, your test, and the change that resolved it.</p><code>assets/images/process-*.webp</code></div></article>
+      <div class="section-heading"><div><p class="eyebrow">PROCESS &amp; BREAKDOWNS</p><h2>Show the <em>work behind the work.</em></h2></div><p class="section-note">A closer look at the art, systems and tools behind my projects. Explore each case study for the process, implementation and results.</p></div>
+      <div class="breakdown-grid technical-evidence-grid">
+        <article class="breakdown-card technical-evidence-card">
+          <div class="technical-evidence-media" aria-label="Gameplay programming examples">
+          <figure><img loading="lazy" decoding="async" src="assets/images/Screenshot 2026-12-01 144435.png" alt="Room timer and progression Blueprint"><figcaption>Room timer and progression Blueprint</figcaption></figure>
+          <figure><img loading="lazy" decoding="async" src="assets/images/Screenshot 2026-12-01 144616.png" alt="Door unlocking and interaction Blueprint"><figcaption>Door unlocking and interaction Blueprint</figcaption></figure>
+          </div>
+          <div class="technical-evidence-copy">
+            <p class="technical-evidence-kicker"><span>01</span> BLUEPRINT SYSTEMS</p>
+            <h3>Gameplay programming</h3>
+            <p>Forgotten Sanctum uses Blueprint timers, puzzle interactions and door progression to manage a nine-room gameplay loop.</p>
+            <button class="text-link project-text-link" data-open-project="forgotten-sanctum">Explore gameplay systems <span aria-hidden="true">↗</span></button>
+          </div>
+        </article>
+        <article class="breakdown-card technical-evidence-card">
+          <div class="technical-evidence-media" aria-label="Mechanical modeling &amp; texturing examples">
+          <figure><img loading="lazy" decoding="async" src="assets/images/Skorvex-Turntable-0000.png" alt="Skorvex rendered model"><figcaption>Skorvex rendered model</figcaption></figure>
+          <figure><img loading="lazy" decoding="async" src="assets/images/Skorvex-Arm-Diffuse.png" alt="Skorvex arm diffuse texture"><figcaption>Skorvex arm diffuse texture</figcaption></figure>
+          </div>
+          <div class="technical-evidence-copy">
+            <p class="technical-evidence-kicker"><span>02</span> 3D ASSET PIPELINE</p>
+            <h3>Mechanical modeling &amp; texturing</h3>
+            <p>Skorvex is built from separate mechanical components, with dedicated diffuse textures by body region and a turntable presentation. The model is prepared for future articulation.</p>
+            <button class="text-link project-text-link" data-open-project="skorvex">Explore the model breakdown <span aria-hidden="true">↗</span></button>
+          </div>
+        </article>
+        <article class="breakdown-card technical-evidence-card">
+          <div class="technical-evidence-media" aria-label="PBR generation &amp; selective editing examples">
+          <figure><img loading="lazy" decoding="async" src="assets/images/textureforge/workspace.png" alt="TextureForge generated material maps"><figcaption>TextureForge generated material maps</figcaption></figure>
+          <figure><img loading="lazy" decoding="async" src="assets/images/textureforge/editor.png" alt="TextureForge smart selection editor"><figcaption>TextureForge smart selection editor</figcaption></figure>
+          </div>
+          <div class="technical-evidence-copy">
+            <p class="technical-evidence-kicker"><span>03</span> MATERIAL DEVELOPMENT</p>
+            <h3>PBR generation &amp; selective editing</h3>
+            <p>TextureForge converts a diffuse image into editable material maps. Color-based selection, local corrections and packed ORM output give artists control over individual surface properties.</p>
+            <button class="text-link project-text-link" data-open-project="textureforge">Explore the material studio <span aria-hidden="true">↗</span></button>
+          </div>
+        </article>
+        <article class="breakdown-card technical-evidence-card">
+          <div class="technical-evidence-media" aria-label="World building &amp; exploration examples">
+          <figure><img loading="lazy" decoding="async" src="assets/images/HighresScreenshot00024.png" alt="Lake and surrounding landscape"><figcaption>Lake and surrounding landscape</figcaption></figure>
+          <figure><img loading="lazy" decoding="async" src="assets/images/HighresScreenshot00027.png" alt="Forest path and foliage"><figcaption>Forest path and foliage</figcaption></figure>
+          </div>
+          <div class="technical-evidence-copy">
+            <p class="technical-evidence-kicker"><span>04</span> ENVIRONMENT &amp; LEVEL DESIGN</p>
+            <h3>World building &amp; exploration</h3>
+            <p>Echoes of Aethalgard demonstrates large-scale terrain development, foliage placement, natural landmarks and exploration routes within an Unreal Engine environment.</p>
+            <button class="text-link project-text-link" data-open-project="echoes-aethalgard">Explore the environment <span aria-hidden="true">↗</span></button>
+          </div>
+        </article>
       </div>
     </section>
 
