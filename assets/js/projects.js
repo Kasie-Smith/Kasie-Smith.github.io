@@ -247,3 +247,262 @@ window.PORTFOLIO_CONCEPT_ART = [
   {src:"assets/images/LimuEmuConceptArt.png",alt:"LIMU EMU concept artwork",caption:"LIMU EMU · Character concept"},
   {src:"assets/images/ScrapbeakConceptArt%20(1).png",alt:"Scrapbeak concept artwork",caption:"Scrapbeak · Creature concept"}
 ];
+
+
+// Selected asset gallery
+window.PORTFOLIO_PROJECTS.push(...[
+  {
+    "id": "oblivion-gate",
+    "title": "Oblivion Gate",
+    "category": "Environment asset",
+    "filters": [
+      "modeling"
+    ],
+    "status": "Model showcase",
+    "engine": "3D asset development",
+    "duration": "Selected artwork",
+    "cover": "assets/images/Oblivion Gate- Front.png",
+    "coverAlt": "Oblivion Gate · front render",
+    "summary": "A fantasy environmental landmark featured in Echoes of Aethalgard.",
+    "role": "Environmental asset modeling and presentation.",
+    "challenge": "Establish a distinctive landmark silhouette.",
+    "approach": "Present the modeled gate from multiple viewpoints to communicate its form and design.",
+    "features": [
+      "Front, side and rear views",
+      "Environmental landmark design"
+    ],
+    "result": "A rendered environmental asset presented from three angles.",
+    "gallery": [
+      {
+        "src": "assets/images/Oblivion Gate- Front.png",
+        "alt": "Oblivion Gate · front render",
+        "caption": "Oblivion Gate · front render"
+      },
+      {
+        "src": "assets/images/Oblivion Gate- Side.png",
+        "alt": "Oblivion Gate · side render",
+        "caption": "Oblivion Gate · side render"
+      },
+      {
+        "src": "assets/images/Oblivion Gate-Back.png",
+        "alt": "Oblivion Gate · rear render",
+        "caption": "Oblivion Gate · rear render"
+      }
+    ],
+    "tools": [
+      "3D modeling",
+      "Environment art"
+    ],
+    "video": "",
+    "videoHeading": "Rendered model turntable",
+    "extraVideo": "",
+    "playUrl": "",
+    "repoUrl": "",
+    "isArt": true,
+    "assetOnly": true
+  },
+  {
+    "id": "scrapbeak",
+    "title": "Scrapbeak",
+    "category": "Creature modeling",
+    "filters": [
+      "modeling"
+    ],
+    "status": "Model-stage showcase",
+    "engine": "3D asset development",
+    "duration": "Selected artwork",
+    "cover": "assets/images/selected-assets/scrapbeak-topology.png",
+    "coverAlt": "Front and side topology views",
+    "summary": "A stylized anthropomorphic bird model with a clear silhouette, topology views and shaded and wireframe turntables.",
+    "role": "Creature concept development and 3D model construction.",
+    "challenge": "Translate the character concept into a readable three-dimensional form.",
+    "approach": "Develop the body, beak, hands, clothing silhouette and feet; examine the mesh from multiple angles.",
+    "features": [
+      "6,210 polygons and 6,392 vertices in the supplied viewport capture",
+      "Shaded and wireframe turntables",
+      "Concept artwork and topology views"
+    ],
+    "result": "A model-stage creature showcase; the supplied shaded turntable is not a final textured render.",
+    "gallery": [
+      {
+        "src": "assets/images/selected-assets/scrapbeak-topology.png",
+        "alt": "Front and side topology views",
+        "caption": "Front and side topology views"
+      },
+      {
+        "src": "assets/images/selected-assets/scrapbeak-render.jpg",
+        "alt": "Shaded model · turntable frame",
+        "caption": "Shaded model · turntable frame"
+      },
+      {
+        "src": "assets/images/selected-assets/scrapbeak-wireframe.jpg",
+        "alt": "Wireframe turntable frame",
+        "caption": "Wireframe turntable frame"
+      },
+      {
+        "src": "assets/images/ScrapbeakConceptArt (1).png",
+        "alt": "Scrapbeak · creature concept",
+        "caption": "Scrapbeak · creature concept"
+      }
+    ],
+    "tools": [
+      "3D modeling",
+      "Topology",
+      "Concept development"
+    ],
+    "video": "assets/videos/selected-assets/scrapbeak-turntable.mp4",
+    "videoHeading": "Rendered model turntable",
+    "extraVideo": "assets/videos/selected-assets/scrapbeak-wireframe-turntable.mp4",
+    "playUrl": "",
+    "repoUrl": "",
+    "isArt": true,
+    "assetOnly": true
+  },
+  {
+    "id": "controller",
+    "title": "Custom Game Controller",
+    "category": "Prop & surface design",
+    "filters": [
+      "modeling"
+    ],
+    "status": "Model showcase",
+    "engine": "3D asset development",
+    "duration": "Selected artwork",
+    "cover": "assets/images/selected-assets/controller-perspective.png",
+    "coverAlt": "Controller · perspective render",
+    "summary": "A game controller model with a vibrant multicolor surface design and a documented UV layout.",
+    "role": "Prop modeling, UV preparation and surface presentation.",
+    "challenge": "Coordinate the surface artwork with the controller form and individual controls.",
+    "approach": "Present the textured asset from two viewpoints alongside its UV island layout.",
+    "features": [
+      "Textured controller renders",
+      "UV layout",
+      "Hard-surface prop design"
+    ],
+    "result": "A textured controller model with supporting UV evidence.",
+    "gallery": [
+      {
+        "src": "assets/images/selected-assets/controller-perspective.png",
+        "alt": "Controller · perspective render",
+        "caption": "Controller · perspective render"
+      },
+      {
+        "src": "assets/images/selected-assets/controller-front.png",
+        "alt": "Controller · front render",
+        "caption": "Controller · front render"
+      },
+      {
+        "src": "assets/images/selected-assets/controller-uv.jpg",
+        "alt": "Controller · UV layout",
+        "caption": "Controller · UV layout",
+        "kind": "texture"
+      }
+    ],
+    "tools": [
+      "3D modeling",
+      "UV mapping",
+      "Texturing"
+    ],
+    "video": "",
+    "videoHeading": "Rendered model turntable",
+    "extraVideo": "",
+    "playUrl": "",
+    "repoUrl": "",
+    "isArt": true,
+    "assetOnly": true
+  },
+  {
+    "id": "fantasy-prop",
+    "title": "Fantasy Weapon",
+    "category": "Fantasy prop modeling",
+    "filters": [
+      "modeling"
+    ],
+    "status": "Model showcase",
+    "engine": "3D asset development",
+    "duration": "Selected artwork",
+    "cover": "assets/images/selected-assets/fantasy-prop-perspective.jpg",
+    "coverAlt": "Fantasy weapon · perspective render",
+    "summary": "A fantasy weapon prop with a copper-toned blade and contrasting luminous blue detailing.",
+    "role": "Prop modeling and material presentation.",
+    "challenge": "Create a distinct silhouette and contrasting surface finishes.",
+    "approach": "Use an open blade form, repeated shaft details and a luminous central accent.",
+    "features": [
+      "Perspective render",
+      "Detail render",
+      "Contrasting metallic and luminous surface appearance"
+    ],
+    "result": "A rendered fantasy prop showcased from two viewpoints.",
+    "gallery": [
+      {
+        "src": "assets/images/selected-assets/fantasy-prop-perspective.jpg",
+        "alt": "Fantasy weapon · perspective render",
+        "caption": "Fantasy weapon · perspective render"
+      },
+      {
+        "src": "assets/images/selected-assets/fantasy-prop-detail.jpg",
+        "alt": "Fantasy weapon · alternate view",
+        "caption": "Fantasy weapon · alternate view"
+      }
+    ],
+    "tools": [
+      "3D modeling",
+      "Material presentation"
+    ],
+    "video": "",
+    "videoHeading": "Rendered model turntable",
+    "extraVideo": "",
+    "playUrl": "",
+    "repoUrl": "",
+    "isArt": true,
+    "assetOnly": true
+  },
+  {
+    "id": "bug-zapper",
+    "title": "Bug Zapper",
+    "category": "Hard-surface prop",
+    "filters": [
+      "modeling"
+    ],
+    "status": "Model showcase",
+    "engine": "3D asset development",
+    "duration": "Selected artwork",
+    "cover": "assets/images/selected-assets/bug-zapper-render.jpg",
+    "coverAlt": "Bug zapper · shaded render",
+    "summary": "A modeled insect zapper with a protective cage, faceted housing and a blue central light.",
+    "role": "Prop modeling and rendered presentation.",
+    "challenge": "Balance a recognizable everyday object with repeated geometric details.",
+    "approach": "Build the housing, cage and central light assembly; present the finished appearance and edged geometry.",
+    "features": [
+      "Shaded render",
+      "Wireframe render",
+      "Repeated hard-surface geometry"
+    ],
+    "result": "A prop study supported by shaded and wireframe renders.",
+    "gallery": [
+      {
+        "src": "assets/images/selected-assets/bug-zapper-render.jpg",
+        "alt": "Bug zapper · shaded render",
+        "caption": "Bug zapper · shaded render"
+      },
+      {
+        "src": "assets/images/selected-assets/bug-zapper-wireframe.jpg",
+        "alt": "Bug zapper · wireframe render",
+        "caption": "Bug zapper · wireframe render"
+      }
+    ],
+    "tools": [
+      "3D modeling",
+      "Hard-surface art",
+      "Rendering"
+    ],
+    "video": "",
+    "videoHeading": "Rendered model turntable",
+    "extraVideo": "",
+    "playUrl": "",
+    "repoUrl": "",
+    "isArt": true,
+    "assetOnly": true
+  }
+]);
+window.PORTFOLIO_CONCEPT_ART.push({"src": "assets/images/selected-assets/seraphyne-outfits.png", "alt": "Seraphyne Solace · outfit and pose explorations", "caption": "Seraphyne Solace · outfit and pose explorations"});

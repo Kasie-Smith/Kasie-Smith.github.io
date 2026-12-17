@@ -231,3 +231,23 @@ html, body {
 /* Arena Shooter: retain complete Blueprint screenshots for inspection. */
 .case-gallery--arena .gallery-tile img{object-fit:contain;background:#090b14;aspect-ratio:16/10}
 .technical-evidence-copy .arena-technical-link{margin-top:.5rem}
+
+/* SELECTED ASSETS */
+.selected-asset-heading{display:flex;align-items:end;justify-content:space-between;gap:2rem;margin:3.25rem 0 1.25rem}
+.selected-asset-heading h3{font-size:clamp(1.7rem,3vw,2.5rem);letter-spacing:-.045em;line-height:1.15;margin:0}
+.selected-asset-heading h3 em{font-family:var(--serif);font-weight:500;color:var(--cyan-2)}
+.selected-asset-heading>p{max-width:385px;color:var(--muted);font-size:.86rem;margin:0}
+.selected-asset-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.selected-asset-card{min-width:0;display:flex;flex-direction:column;overflow:hidden;background:var(--panel);border:1px solid var(--line);border-radius:10px;transition:border-color .2s,transform .2s}
+.selected-asset-card:hover{border-color:var(--cyan);transform:translateY(-2px)}
+.selected-asset-image{position:relative;display:block;width:100%;aspect-ratio:16/10;padding:0;border:0;background:#0b0e19;cursor:pointer;overflow:hidden}
+.selected-asset-image img{display:block;width:100%;height:100%;object-fit:contain;transition:transform .3s}
+.selected-asset-image:hover img{transform:scale(1.025)}
+.selected-asset-image span{position:absolute;right:.65rem;bottom:.65rem;padding:.3rem .45rem;background:#090b14dd;color:var(--cyan-2);font:500 .62rem var(--mono);border:1px solid var(--line)}
+.selected-asset-copy{padding:1.1rem;flex:1;display:flex;flex-direction:column;align-items:flex-start}
+.selected-asset-copy .eyebrow{font-size:.62rem;margin:0 0 .35rem}
+.selected-asset-copy h4{margin:0 0 .7rem;font-size:1.15rem;line-height:1.25}
+.selected-asset-copy .project-text-link{margin-top:auto;text-align:left;color:var(--cyan-2)}
+.selected-extra-heading{margin-top:1.6rem}
+@media(max-width:850px){.selected-asset-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.selected-asset-heading{align-items:start;flex-direction:column;gap:.7rem}}
+@media(max-width:540px){.selected-asset-grid{grid-template-columns:1fr}.selected-asset-heading{margin-top:2rem}}
