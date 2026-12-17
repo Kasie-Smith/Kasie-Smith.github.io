@@ -251,3 +251,22 @@ html, body {
 .selected-extra-heading{margin-top:1.6rem}
 @media(max-width:850px){.selected-asset-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.selected-asset-heading{align-items:start;flex-direction:column;gap:.7rem}}
 @media(max-width:540px){.selected-asset-grid{grid-template-columns:1fr}.selected-asset-heading{margin-top:2rem}}
+
+
+/* PROFESSIONAL RESUME */
+.resume-section{scroll-margin-top:95px}
+.resume-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.1rem;align-items:stretch}
+.resume-card{display:flex;flex-direction:column;min-width:0;overflow:hidden;border:1px solid var(--line);background:var(--panel);border-radius:10px;transition:border-color .2s}
+.resume-card:hover{border-color:var(--cyan)}
+.resume-preview{display:grid;place-items:center;padding:1.3rem;background:linear-gradient(145deg,#23233a,#11121f);border-bottom:1px solid var(--line)}
+.resume-preview img{width:100%;max-width:250px;aspect-ratio:8.5/11;object-fit:contain;box-shadow:0 8px 24px #0007;transition:transform .2s}
+.resume-preview:hover img{transform:scale(1.025)}
+.resume-card-copy{padding:1.25rem;display:flex;flex:1;flex-direction:column;align-items:flex-start}
+.resume-card-copy .eyebrow{margin:0 0 .35rem;font-size:.64rem}
+.resume-card-copy h3{font-size:1.25rem;line-height:1.25;margin:0 0 .65rem}
+.resume-card-copy>p:not(.eyebrow){font-size:.87rem;color:var(--muted);margin:0 0 1.15rem}
+.resume-card-actions{display:flex;align-items:center;flex-wrap:wrap;gap:.7rem 1rem;margin-top:auto}
+.resume-card-actions .button{font-size:.76rem;white-space:nowrap}
+.resume-card-actions .text-link{font-size:.8rem;color:var(--cyan-2)}
+@media(max-width:850px){.resume-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.resume-cards{grid-template-columns:1fr}.resume-preview{padding:1rem}.resume-preview img{max-width:220px}}
