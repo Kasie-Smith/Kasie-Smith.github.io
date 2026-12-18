@@ -3,12 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#080d12">
+  <meta name="theme-color" content="#fcfbf7">
   <meta name="description" content="Kasie Smith — Unreal Engine environment design, level design, Blueprint gameplay, and technical art portfolio.">
   <title>Kasie Smith | Unreal Engine Game Development</title>
   <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/css/styles.css?v=resume-1">
-  <script defer src="assets/js/projects.js?v=selected-assets-1"></script>
+  <link rel="stylesheet" href="assets/css/styles.css?v=violet-readable-3">
+  <link rel="stylesheet" href="assets/css/coral-teal.css?v=flagship-2">
+  <script defer src="assets/js/projects.js?v=flagship-2"></script>
   <script defer src="assets/js/main.js?v=selected-assets-1"></script>
 </head>
 <body>
@@ -17,38 +18,38 @@
     <a class="brand" href="#home" aria-label="Kasie Smith home"><span class="brand-mark">KS</span><span>KASIE SMITH</span></a>
     <button class="menu-toggle" aria-expanded="false" aria-controls="primary-nav"><span></span><span></span><span></span><b class="sr-only">Open navigation</b></button>
     <nav id="primary-nav" class="primary-nav" aria-label="Main navigation">
-      <a href="#projects">Projects</a><a href="#modeling">3D Art</a><a href="#concept-art">Concept Art</a><a href="#skills">Skills</a><a href="#tools">Tools</a><a href="#about">About</a><a href="#resume">Resume</a><a class="nav-contact" href="#contact">Contact</a>
+      <a href="#projects">Projects</a><a href="#modeling">3D Art</a><a href="#concept-art">Concept Art</a><a href="#technical-work">Process</a><a href="#tools">Tools</a><a href="#skills">Skills</a><a href="#about">About</a><a href="#resume">Resume</a><a class="nav-contact" href="#contact">Contact</a>
     </nav>
   </header>
 
   <main id="main">
-    <section class="hero" id="home">
-      <div class="hero-art" aria-label="Replace with a strong in-game environment screenshot">
-        <img src="assets/images/HighresScreenshot00027.png" alt="Placeholder: replace with a panoramic screenshot from Echoes of Aethalgard or Forgotten Sanctum">
-        <div class="hero-grid"></div>
-      </div>
+    <section class="hero" id="home" aria-label="Introduction">
+      <button class="hero-art" type="button" data-open-project="skorvex" aria-label="Explore the Skorvex model shown in Echoes of Aethalgard">
+        <img src="assets/images/arena-shooter/gameplay.jpg" alt="Skorvex mechanical scorpion displayed in an outdoor Unreal Engine environment with other scene assets" fetchpriority="high" decoding="async">
+        <span class="hero-caption">Skorvex in Echoes of Aethalgard <span aria-hidden="true">↗</span></span>
+      </button>
       <div class="hero-copy">
-        <p class="eyebrow"><span class="live-dot"></span> UNREAL ENGINE · GAME DEVELOPMENT</p>
-        <h1>FROM CONCEPT<br><em>TO PLAYABLE GAME.</em></h1>
-        <p class="hero-intro">
-  <strong>Designer. Creator. Programmer.</strong><br>
-  One developer. Multiple disciplines. From 3D environments
-  and PBR materials to level design and Blueprint gameplay,
-  I turn ideas into interactive experiences.<br><br>
-  <strong>No limits. Let's build a game.</strong>
-</p>
-        <div class="hero-actions"><a class="button button-primary" href="#projects">Explore my work <span aria-hidden="true">↘</span></a><a class="button button-quiet" href="#contact">Get in touch</a></div>
-        <div class="hero-tags"><span>Environment design</span><span>Level design</span><span>Blueprint systems</span></div>
+        <div class="hero-accent" aria-hidden="true"><i></i><i></i><i></i></div>
+        <p class="eyebrow">Unreal Engine · Game Development</p>
+        <h1>Art meets<br>interaction.</h1>
+        <p class="hero-intro">Building worlds, creating their assets, developing materials, and connecting gameplay systems in Unreal Engine.</p>
+        <div class="hero-actions"><a class="button button-primary" href="#work">Explore my work <span aria-hidden="true">→</span></a><a class="button button-quiet" href="#contact">Get in touch</a></div>
+        <div class="hero-node" aria-hidden="true"><span></span><span></span><span></span></div>
       </div>
-      <a class="scroll-cue" href="#projects" aria-label="Scroll to projects"><span></span> SCROLL TO EXPLORE</a>
     </section>
 
-    <section class="proof-strip" aria-label="Portfolio focus">
-      <div><strong>06</strong><span>Featured projects</span></div><i></i><div><strong>UE5</strong><span>Primary engine</span></div><i></i><div><strong>Build</strong><span>Test · solve · refine</span></div>
+    <section class="section work-overview" id="work" aria-labelledby="work-overview-heading">
+      <div class="section-heading"><div><p class="eyebrow">Featured work</p><h2 id="work-overview-heading">Experiences, not just assets.</h2></div><a class="text-link" href="#projects">View all projects <span aria-hidden="true">→</span></a></div>
+      <p class="work-intro">Explore the world, the gameplay, and the assets that bring the environment to life.</p>
+      <div class="work-grid">
+        <button class="work-tile" type="button" data-open-project="echoes-aethalgard"><img loading="lazy" decoding="async" src="assets/images/HighresScreenshot00024.png" alt="Lake and surrounding forest in Echoes of Aethalgard"><span class="work-tile-copy"><strong>Echoes of Aethalgard</strong><small>World building &amp; environment design</small></span></button>
+        <button class="work-tile" type="button" data-open-project="forgotten-sanctum"><img loading="lazy" decoding="async" src="assets/images/forgotten-sanctum/nine-room-overview.jpg" alt="The nine interconnected textured puzzle rooms of Forgotten Sanctum, viewed from above"><span class="work-tile-copy"><strong>Forgotten Sanctum</strong><small>Level design &amp; Blueprint gameplay</small></span></button>
+        <button class="work-tile" type="button" data-open-project="skorvex"><img loading="lazy" decoding="async" src="assets/images/Skorvex-Turntable-0000.png" alt="Rendered mechanical scorpion model, Skorvex"><span class="work-tile-copy"><strong>Skorvex</strong><small>Hard-surface modeling &amp; materials</small></span></button>
+      </div>
     </section>
 
     <section class="section projects-section" id="projects">
-      <div class="section-heading"><div><p class="eyebrow">SELECTED WORK</p><h2>Built to be <em>experienced.</em></h2></div><p class="section-note">Independent game prototypes, an explorable world, 3D assets, a team project, and production tools. Each case study explains my role and the work behind it.</p></div>
+      <div class="section-heading"><div><p class="eyebrow">Game projects &amp; case studies</p><h2>Built to be experienced.</h2></div><p class="section-note">Independent game prototypes, an explorable world, 3D assets, a team project, and production tools. Each case study explains my role and the work behind it.</p></div>
       <div class="project-filters" role="group" aria-label="Filter projects"><button class="filter active" data-filter="all">All work</button><button class="filter" data-filter="environment">Environment</button><button class="filter" data-filter="blueprint">Blueprints</button><button class="filter" data-filter="modeling">3D Modeling</button><button class="filter" data-filter="tools">Tools</button></div>
       <div class="project-grid" id="project-grid" aria-live="polite"></div>
     </section>
@@ -92,17 +93,7 @@
       <div class="concept-grid" id="concept-grid" aria-label="Concept art gallery"></div>
     </section>
 
-    <section class="section capability-section" id="skills">
-      <div class="section-heading"><div><p class="eyebrow">WHAT I BRING</p><h2>Art, systems, <em>and the bridge between.</em></h2></div><p class="section-note">I’m strongest where level flow, visual development, and interactive logic meet.</p></div>
-      <div class="skill-jump" aria-label="Jump to skill breakdowns"><a href="#environment-level-design">Environment & Level Design</a><a href="#blueprint-programming">Blueprint Programming</a><a href="#modeling-uv">3D Modeling & UV</a><a href="#pbr-materials">PBR Materials</a><a href="#technical-work">Technical Breakdowns</a></div>
-      <div class="capability-grid">
-        <article class="capability" id="environment-level-design"><span class="cap-number">01</span><h3>Environment & level design</h3><p>World building, room layouts, player routing, landmarks, terrain, collision, and spaces designed around how people move through them.</p><div class="cap-tags"><span>World building</span><span>Blockout</span><span>Player flow</span><span>UE5</span></div></article>
-        <article class="capability" id="blueprint-programming"><span class="cap-number">02</span><h3>Blueprint gameplay</h3><p>Interactive systems built and troubleshot in Unreal Blueprints, from puzzle states and timers to damage, doors, pickups, HUD connections, and progression.</p><div class="cap-tags"><span>Blueprints</span><span>Gameplay logic</span><span>UI integration</span><span>Debugging</span></div></article>
-        <article class="capability" id="modeling-uv"><span class="cap-number">03</span><h3>3D modeling & UV mapping</h3><p>Modeling and UV preparation, with selected examples showing how assets are unwrapped, textured, and brought into an Unreal scene.</p><div class="cap-tags"><span>3D modeling</span><span>UV mapping</span><span>Asset pipeline</span></div></article>
-        <article class="capability" id="pbr-materials"><span class="cap-number">04</span><h3>PBR materials & texturing</h3><p>Material setup and PBR texturing, with technical breakdowns that show the maps actually used and how they read in-engine.</p><div class="cap-tags"><span>PBR materials</span><span>Material setup</span><span>Texture work</span></div></article>
-        <article class="capability"><span class="cap-number">05</span><h3>Technical problem-solving</h3><p>I learn unfamiliar workflows quickly, isolate issues, test changes in context, and keep moving toward a working result on accelerated project timelines.</p><div class="cap-tags"><span>Iteration</span><span>Integration</span><span>Testing</span><span>Documentation</span></div></article>
-      </div>
-    </section>
+    
 
     <section class="section technical-section" id="technical-work">
       <div class="section-heading"><div><p class="eyebrow">PROCESS &amp; BREAKDOWNS</p><h2>Show the <em>work behind the work.</em></h2></div><p class="section-note">A closer look at the art, systems and tools behind my projects. Explore each case study for the process, implementation and results.</p></div>
@@ -166,6 +157,18 @@
         <div class="tool-copy"><p class="status-tag">V2.4 · WORKING PROTOTYPE</p><h3>TextureForge</h3><p>An independent browser-based PBR material studio built around a single diffuse texture, with live previews, selective map editing, and background export.</p><ul><li>Ten output types, including packed ORM</li><li>Smart color selection, local masks and recoloring</li><li>Native-resolution output and downscale presets through 8K</li></ul><button data-open-project="textureforge" class="text-link project-text-link">View the project case study <span aria-hidden="true">↗</span></button></div>
       </div>
       <div class="tool-mini-grid"><div><span>UNREAL ENGINE</span><strong>Environment, gameplay & materials</strong></div><div><span>3D PRODUCTION</span><strong>Modeling, UV mapping & texturing</strong></div><div><span>CIVIL 3D AUTOMATION</span><strong>FOXSCAN / FOXLOCATE Drawing Auditor prototype with HTML and JSON audit output</strong></div></div>
+    </section>
+
+    <section class="section capability-section" id="skills">
+      <div class="section-heading"><div><p class="eyebrow">WHAT I BRING</p><h2>Art, systems, <em>and the bridge between.</em></h2></div><p class="section-note">I’m strongest where level flow, visual development, and interactive logic meet.</p></div>
+      <div class="skill-jump" aria-label="Jump to skill breakdowns"><a href="#environment-level-design">Environment & Level Design</a><a href="#blueprint-programming">Blueprint Programming</a><a href="#modeling-uv">3D Modeling & UV</a><a href="#pbr-materials">PBR Materials</a><a href="#technical-work">Technical Breakdowns</a></div>
+      <div class="capability-grid">
+        <article class="capability" id="environment-level-design"><span class="cap-number">01</span><h3>Environment & level design</h3><p>World building, room layouts, player routing, landmarks, terrain, collision, and spaces designed around how people move through them.</p><div class="cap-tags"><span>World building</span><span>Blockout</span><span>Player flow</span><span>UE5</span></div></article>
+        <article class="capability" id="blueprint-programming"><span class="cap-number">02</span><h3>Blueprint gameplay</h3><p>Interactive systems built and troubleshot in Unreal Blueprints, from puzzle states and timers to damage, doors, pickups, HUD connections, and progression.</p><div class="cap-tags"><span>Blueprints</span><span>Gameplay logic</span><span>UI integration</span><span>Debugging</span></div></article>
+        <article class="capability" id="modeling-uv"><span class="cap-number">03</span><h3>3D modeling & UV mapping</h3><p>Modeling and UV preparation, with selected examples showing how assets are unwrapped, textured, and brought into an Unreal scene.</p><div class="cap-tags"><span>3D modeling</span><span>UV mapping</span><span>Asset pipeline</span></div></article>
+        <article class="capability" id="pbr-materials"><span class="cap-number">04</span><h3>PBR materials & texturing</h3><p>Material setup and PBR texturing, with technical breakdowns that show the maps actually used and how they read in-engine.</p><div class="cap-tags"><span>PBR materials</span><span>Material setup</span><span>Texture work</span></div></article>
+        <article class="capability"><span class="cap-number">05</span><h3>Technical problem-solving</h3><p>I learn unfamiliar workflows quickly, isolate issues, test changes in context, and keep moving toward a working result on accelerated project timelines.</p><div class="cap-tags"><span>Iteration</span><span>Integration</span><span>Testing</span><span>Documentation</span></div></article>
+      </div>
     </section>
 
     <section class="section about-section" id="about">

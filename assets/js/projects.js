@@ -506,3 +506,15 @@ window.PORTFOLIO_PROJECTS.push(...[
   }
 ]);
 window.PORTFOLIO_CONCEPT_ART.push({"src": "assets/images/selected-assets/seraphyne-outfits.png", "alt": "Seraphyne Solace · outfit and pose explorations", "caption": "Seraphyne Solace · outfit and pose explorations"});
+
+/* FLAGSHIP PROCESS EVIDENCE — preserved alongside the existing gallery. */
+(() => {
+  const p = window.PORTFOLIO_PROJECTS.find(item => item.id === "forgotten-sanctum");
+  if (!p || !Array.isArray(p.gallery)) return;
+  const evidence = {
+    src: "assets/images/forgotten-sanctum/nine-room-overview.jpg",
+    alt: "A roof-off view of the interconnected nine-room puzzle environment, with colored door and puzzle elements",
+    caption: "Developed nine-room layout · in-engine room connectivity, floor materials, doors and puzzle actors"
+  };
+  if (!p.gallery.some(item => item.src === evidence.src)) p.gallery.splice(1, 0, evidence);
+})();
