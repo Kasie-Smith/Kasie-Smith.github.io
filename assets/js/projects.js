@@ -543,3 +543,98 @@ window.PORTFOLIO_CONCEPT_ART.push({"src": "assets/images/selected-assets/seraphy
   model.summary += " The studio views use AI-assisted relighting for presentation; the original render frames, model turntable, and component textures are included separately as modeling evidence.";
   model.gallery = studio.concat(technical, originals);
 })();
+
+/* TEXTUREFORGE / FORGOTTEN SANCTUM — DEC 18 MATERIAL PIPELINE */
+(() => {
+  const forge = window.PORTFOLIO_PROJECTS.find(p => p.id === "textureforge");
+  const sanctum = window.PORTFOLIO_PROJECTS.find(p => p.id === "forgotten-sanctum");
+  if (!forge || !sanctum) return;
+  const materials = {
+    src: "assets/images/textureforge/v3-ux-materials.png",
+    alt: "TextureForge v3.0 Materials workspace with ten map previews generated from the Forgotten Sanctum interior door source texture",
+    caption: "Materials workspace · the door source and ten available map types, with editable detail and height controls.",
+    kind: "texture"
+  };
+  const refine = {
+    src: "assets/images/textureforge/v3-ux-refine.png",
+    alt: "TextureForge Refine workspace, with a region recolor layer and synchronized green emissive output for the door trim and emblem",
+    caption: "Refine · localized selection, recolor layer, preserved shading, and synchronized green emissive output.",
+    kind: "texture"
+  };
+  const exports = {
+    src: "assets/images/textureforge/v3-ux-export.png",
+    alt: "TextureForge Export workspace with eight output maps selected at the 2048 by 4096 source resolution",
+    caption: "Export setup · 8 of 10 map types selected at 2,048 × 4,096 px, with ZIP and supported-browser folder export options.",
+    kind: "texture"
+  };
+  const inScene = {
+    src: "assets/images/forgotten-sanctum/door-in-scene.jpg",
+    alt: "Forgotten Sanctum puzzle room in Unreal Engine with the green-trimmed door, illuminated puzzle cubes, material surfaces, timer and collectible HUD",
+    caption: "In-engine context · the updated door material alongside floor and wall materials, colored puzzle objects and gameplay HUD.",
+    kind: "texture"
+  };
+  const close = {
+    src: "assets/images/forgotten-sanctum/door-closeup.jpg",
+    alt: "Close-up of the Forgotten Sanctum door in Unreal Engine, showing the green emblem and decorated trim",
+    caption: "In-engine result · door emblem and trim after selective material and emissive refinement in TextureForge.",
+    kind: "texture"
+  };
+  const importView = {
+    src: "assets/images/textureforge/v3-import.png",
+    alt: "TextureForge v3.0 Import workspace showing geometry and direct material workflow entry points",
+    caption: "Import · choose an OBJ geometry-to-UV workflow or begin with a diffuse texture.",
+    kind: "texture"
+  };
+  const seamView = {
+    src: "assets/images/textureforge/v3-seams.png",
+    alt: "The Anvil experimental UV workspace with a built-in test cube and 12 marked boundary seams",
+    caption: "The Anvil · test cube with 12 marked group-boundary seams.",
+    kind: "texture"
+  };
+  const layoutView = {
+    src: "assets/images/textureforge/v3-layout.png",
+    alt: "The Anvil showing six generated UV charts and test metrics on a 2048 atlas",
+    caption: "UV validation · built-in cube test: six charts, 64.6% triangle coverage and reported 1.00× maximum edge-ratio distortion at 2048 px.",
+    kind: "texture"
+  };
+  const front = (project, additions) => {
+    const existing = Array.isArray(project.gallery) ? project.gallery : [];
+    const added = new Set(additions.map(item => item.src));
+    project.gallery = additions.concat(existing.filter(item => !added.has(item.src)));
+  };
+  const addRelated = (project, id, label) => {
+    const existing = Array.isArray(project.relatedProjects) ? project.relatedProjects : [];
+    project.relatedProjects = existing.filter(item => item.id !== id).concat({id, label});
+  };
+  // Upgrade the v2.4 case study while preserving historical media.
+  const wasV24 = /v2\.4/i.test(forge.status || "");
+  if (wasV24) {
+    forge.status = "v3.0 · asset preparation studio";
+    forge.engine = "Offline browser-based asset preparation studio";
+    forge.summary = "An offline browser-based asset preparation studio evolving from a diffuse-driven PBR material generator into a guided geometry-to-material workflow. Version 3.0 introduces The Anvil, an experimental seam-guided UV workspace, while retaining the existing material engine.";
+    forge.role = "Created and iterated on the TextureForge concept, workflow, interface, and feature requirements to solve practical asset-production problems. Developed the tool through AI-assisted implementation and iterative testing.";
+    forge.challenge = "Reduce fragmented asset-preparation workflows without removing artist control. Geometry requires deliberate seam choices and UV validation; diffuse-based generation needs independent map controls and local correction.";
+    forge.approach = "The Anvil reads OBJ geometry and existing UVs, uses artist-defined seams to form charts, and applies least-squares conformal unfolding and conservative atlas packing in a Web Worker. It checks triangle orientation, bounds, and positive-area overlaps within numerical tolerance. The independent PBR engine uses JavaScript and Canvas processing, color clustering, connected-region tracing, per-map masks, a shared structural depth field, and tiled background exports.";
+    forge.features = [
+      "Guided workflow: Import → UVs → Materials → Refine → Export; geometry is optional",
+      "The Anvil: OBJ import and existing UV inspection (experimental, up to 20,000 triangles)",
+      "Interactive 3D orbit, seam marking, face-region painting, and seam helpers",
+      "Seam-guided conformal unfolding, chart packing, atlas resolution and padding",
+      "UV layout review with coverage, distortion metrics, and numerical overlap validation",
+      "Export UV-mapped triangulated OBJ and SVG/PNG UV guides; no texture rebaking"
+    ].concat((forge.features || []).filter(feature => !/future development: automatic uv unwrapping/i.test(feature)));
+    forge.result = "The built-in cube test reported six charts, 64.6% triangle coverage at 2048 px, 8 px chart bounding-box spacing, and maximum triangle edge-ratio distortion of 1.00×. OBJ and SVG/PNG guides were downloaded in the test; a separate 128 px diffuse smoke test yielded ten previews and a ZIP containing ten PNG maps. The UV workspace remains experimental: OBJ only, up to 20,000 triangles, manual seam review, no texture rebaking or remapping. Complex-mesh reliability and high-resolution export depend on further testing and available memory.";
+    forge.tools = Array.from(new Set((forge.tools || []).concat(["OBJ","UV parameterization","Atlas packing"])));
+    forge.gallery = (forge.gallery || []).map(item => ({...item, caption: "v2.4 · " + item.caption}));
+  }
+  forge.cover = materials.src;
+  forge.coverAlt = materials.alt;
+  forge.summary = (forge.summary || "") + " The v3.0 UX organizes the workflow into Import, UVs, Materials, Refine and Export workspaces.";
+  forge.approach = (forge.approach || "") + " The December 18 production example applies the redesigned material and refinement workspaces to a Forgotten Sanctum door, with a localized recolor and matching emissive output.";
+  forge.result = (forge.result || "") + " The updated door is shown in Unreal Engine, connecting the material-generation workflow to the actual game environment.";
+  front(forge, [materials, refine, exports, close, importView, seamView, layoutView]);
+  addRelated(forge, "forgotten-sanctum", "See the door in Forgotten Sanctum");
+  sanctum.approach = (sanctum.approach || "") + " The updated door material demonstrates the connection between TextureForge's map-generation and selective-emissive workflow and the in-engine project.";
+  front(sanctum, [inScene, close, refine]);
+  addRelated(sanctum, "textureforge", "Explore the material pipeline in TextureForge");
+})();
