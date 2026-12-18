@@ -326,3 +326,32 @@ main section[id],main article[id],#software-toolkit{scroll-margin-top:94px}
   .work-tile:nth-child(2) img,.work-tile:nth-child(3) img{object-fit:contain}
 }
 /* END FLAGSHIP PROJECT FOCUS */
+
+/* SELECTIVE RENDER BRIGHTNESS */
+/* In-browser display adjustments; images and turntable files stay untouched. */
+:root {
+  --skorvex-render-filter: brightness(1.38) contrast(1.04);
+  --sanctum-render-filter: brightness(1.45) contrast(1.04);
+  --skorvex-hero-filter: brightness(1.10) contrast(1.00);
+}
+:root img[src*="assets/images/Skorvex-Turntable-" i],
+#case-content[data-media-project="skorvex"] .case-video video {
+  filter: var(--skorvex-render-filter);
+}
+:root img[src$="/HighresScreenshot00001.png" i],
+:root img[src*="assets/images/forgotten-sanctum/door-in-scene." i],
+:root img[src*="assets/images/forgotten-sanctum/door-closeup." i],
+#case-content[data-media-project="forgotten-sanctum"] .case-video video {
+  filter: var(--sanctum-render-filter);
+}
+/* Preserve the brighter outdoor environment in the hero. */
+.hero-art[data-open-project="skorvex"] img {
+  filter: var(--skorvex-hero-filter);
+}
+@media (max-width: 767px) {
+  :root {
+    --skorvex-render-filter: brightness(1.48) contrast(1.04);
+    --sanctum-render-filter: brightness(1.55) contrast(1.03);
+    --skorvex-hero-filter: brightness(1.15) contrast(1.00);
+  }
+}

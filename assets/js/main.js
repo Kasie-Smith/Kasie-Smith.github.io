@@ -21,6 +21,7 @@
   function openProject(id) {
     const p = projects.find(item => item.id === id);
     if (!p) return;
+    modalBody.dataset.mediaProject = p.id;
     const repo = safeExternal(p.repoUrl);
     const play = safeExternal(p.playUrl);
     const clip = p.video && (/^https:\/\//i.test(p.video) || /^(assets\/|\.\/)/i.test(p.video)) ? p.video : '';
