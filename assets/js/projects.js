@@ -518,3 +518,28 @@ window.PORTFOLIO_CONCEPT_ART.push({"src": "assets/images/selected-assets/seraphy
   };
   if (!p.gallery.some(item => item.src === evidence.src)) p.gallery.splice(1, 0, evidence);
 })();
+
+/* SKORVEX STUDIO PRESENTATION */
+(() => {
+  const model = window.PORTFOLIO_PROJECTS.find(p => p.id === "skorvex");
+  if (!model) return;
+  const studio = [
+    ["0029", "Three-quarter view"],
+    ["0000", "Front view"],
+    ["0060", "Side profile"],
+    ["0120", "Rear view"]
+  ].map(([frame, view]) => ({
+    src: "assets/images/skorvex-studio/studio-" + frame + ".jpg",
+    alt: "Skorvex mechanical scorpion, " + view.toLowerCase() + ", AI-assisted studio relighting",
+    caption: view + " · AI-assisted studio relighting"
+  }));
+  const originalFrames = /^assets\/images\/Skorvex-Turntable-\d{4}\.png$/i;
+  const originals = model.gallery.filter(item => originalFrames.test(item.src)).map(item => ({
+    ...item, caption: item.caption.replace(/^Model render/i, "Original render")
+  }));
+  const technical = model.gallery.filter(item => !originalFrames.test(item.src));
+  model.cover = studio[0].src;
+  model.coverAlt = studio[0].alt;
+  model.summary += " The studio views use AI-assisted relighting for presentation; the original render frames, model turntable, and component textures are included separately as modeling evidence.";
+  model.gallery = studio.concat(technical, originals);
+})();

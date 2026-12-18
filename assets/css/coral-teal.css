@@ -355,3 +355,14 @@ main section[id],main article[id],#software-toolkit{scroll-margin-top:94px}
     --skorvex-hero-filter: brightness(1.15) contrast(1.00);
   }
 }
+
+/* SKORVEX STUDIO PRESENTATION */
+/* Studio images already have lighting baked in; raw frames remain unfiltered. */
+:root img[src*="assets/images/Skorvex-Turntable-" i],
+:root img[src*="assets/images/skorvex-studio/" i] {
+  filter: none;
+}
+.skorvex-studio-note {
+  font-size: .82rem;
+  line-height: 1.5;
+}
