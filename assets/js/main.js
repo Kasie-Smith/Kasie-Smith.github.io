@@ -1,92 +1,257 @@
 (() => {
+  'use strict';
   const projects = window.PORTFOLIO_PROJECTS || [];
-  const grid = document.querySelector('#project-grid');
   const concepts = window.PORTFOLIO_CONCEPT_ART || [];
+  const byId = id => projects.find(p => p.id === id);
+  const grid = document.querySelector('#project-grid');
+  const assetGrid = document.querySelector('#asset-grid');
   const conceptGrid = document.querySelector('#concept-grid');
   const modal = document.querySelector('#case-modal');
   const modalBody = document.querySelector('#case-content');
   const gallery = document.querySelector('#lightbox');
-  let activeGallery = [];
-  let activeIndex = 0;
-
+  const stage = document.querySelector('#viewer-stage');
+  const img = document.querySelector('#viewer-image');
+  const viewerError = document.querySelector('#viewer-error');
+  const caption = document.querySelector('#viewer-caption');
+  const count = document.querySelector('#viewer-count');
+  const prev = gallery.querySelector('.lightbox-prev');
+  const next = gallery.querySelector('.lightbox-next');
+  const zoomOut = gallery.querySelector('[data-zoom="out"]');
+  const zoomIn = gallery.querySelector('[data-zoom="in"]');
+  const zoomReset = gallery.querySelector('[data-zoom="reset"]');
+  const caseClose = modal.querySelector('.case-close');
+  const lightboxClose = gallery.querySelector('.lightbox-close');
+  let caseTrigger, galleryTrigger, savedY = null;
+  let activeGallery = [], activeIndex = 0;
+  let scale = 1, panX = 0, panY = 0, fittedW = 0, fittedH = 0;
+  const points = new Map();
+  let drag = null, pinch = null, hadMultiple = false, lastTap = 0;
+  let imageReady = false;
   const esc = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
   const safeExternal = url => /^https:\/\//i.test(url || '') ? url : '';
-  const mediaFigure = (item, index, project) => `<button class="gallery-tile${item.kind === 'texture' ? ' gallery-tile--texture' : ''}" data-project="${esc(project.id)}" data-index="${index}" aria-label="Open image: ${esc(item.caption)}"><img loading="lazy" src="${esc(item.src)}" alt="${esc(item.alt)}"><span>${esc(item.caption)}</span></button>`;
+  const source = url => /^(?:assets\/|\.\/|https:\/\/)/i.test(url || '') ? url : '';
+  const mainOrder = ['textureforge','echoes-aethalgard','forgotten-sanctum','arena-shooter','biohazard-section-2319'];
+  const assetOrder = ['skorvex','oblivion-gate','scrapbeak','controller','fantasy-prop','bug-zapper'];
+  const sortBy = (order, a, b) => (order.indexOf(a.id) < 0 ? 999 : order.indexOf(a.id)) - (order.indexOf(b.id) < 0 ? 999 : order.indexOf(b.id));
+  const renderImage = (src, alt, extra = '') => `<img loading="lazy" decoding="async" src="${esc(source(src))}" alt="${esc(alt)}" ${extra}>`;
+  const mediaFigure = (item, index, projectId) => `<button type="button" class="gallery-tile${item.kind === 'texture' ? ' gallery-tile--texture' : ''}" data-gallery-project="${esc(projectId)}" data-index="${index}" aria-label="Enlarge: ${esc(item.caption)}"><span class="gallery-thumb">${renderImage(item.src,item.alt)}<span class="enlarge-indicator" aria-hidden="true">⤢</span></span><span class="gallery-caption">${esc(item.caption)}</span></button>`;
 
-  function renderProjects(filter = 'all') {
-    const items = projects.filter(p => !p.assetOnly && (filter === 'all' || p.filters.includes(filter)));
-    grid.innerHTML = items.map((p, ix) => `<article class="project-card" style="--card-order:${ix}" data-project="${esc(p.id)}"><button class="project-cover" data-open-project="${esc(p.id)}" aria-label="Open ${esc(p.title)} case study"><img loading="lazy" src="${esc(p.cover)}" alt="${esc(p.coverAlt)}"><span class="card-status">${esc(p.status)}</span><span class="cover-open">VIEW CASE STUDY <b aria-hidden="true">↗</b></span></button><div class="project-card-copy"><div class="project-overline"><span>${esc(p.category)}</span><span>${esc(p.engine)}</span></div><h3><button class="title-button" data-open-project="${esc(p.id)}">${esc(p.title)}</button></h3><p>${esc(p.summary)}</p><div class="card-bottom"><span>${esc(p.duration)}</span>${p.id === 'echoes-aethalgard' ? '<span class="play-teaser">PLAY MY GAME · DEMO COMING SOON</span>' : ''}<button data-open-project="${esc(p.id)}" class="arrow-link">Explore <span aria-hidden="true">↗</span></button></div></div></article>`).join('');
+  function renderProjects(filter='all') {
+    const items = projects.filter(p => !p.assetOnly && (filter === 'all' || p.filters?.includes(filter))).sort((a,b) => sortBy(mainOrder,a,b));
+    grid.innerHTML = items.map(p => `<article class="project-card${p.id==='textureforge'?' project-card--feature':''}" data-project="${esc(p.id)}" id="project-${esc(p.id)}">
+      <button type="button" class="project-cover" data-open-project="${esc(p.id)}" aria-label="Open ${esc(p.title)} case study">${renderImage(p.cover,p.coverAlt,p.id==='textureforge'?'fetchpriority="high"':'')}</button>
+      <div class="project-card-copy"><div class="project-overline"><span>${esc(p.category)}</span></div>
+      <h3><button type="button" class="title-button" data-open-project="${esc(p.id)}">${esc(p.title)}</button></h3>
+      <p>${esc(p.cardSummary || p.summary)}</p><div class="card-bottom"><span>${esc(p.status)}</span>
+      <button type="button" data-open-project="${esc(p.id)}" class="arrow-link">View case study <span aria-hidden="true">↗</span></button></div></div></article>`).join('');
+  }
+  function renderAssets() {
+    assetGrid.innerHTML = projects.filter(p=>p.assetOnly).sort((a,b)=>sortBy(assetOrder,a,b)).map(p=>`<article class="asset-card" data-project="${esc(p.id)}"><button type="button" class="asset-trigger" data-open-project="${esc(p.id)}" aria-label="Open ${esc(p.title)} asset breakdown"><span class="asset-media">${renderImage(p.cover,p.coverAlt)}</span><span class="asset-copy"><strong>${esc(p.title)}</strong><small>${esc(p.category)}</small><span class="asset-view">View breakdown <span aria-hidden="true">↗</span></span></span></button></article>`).join('');
+  }
+  function getGallery(id) {
+    if (id.endsWith('::cover')) {
+      const p = byId(id.slice(0,-7));
+      return p?.coverStandalone ? [{src:p.cover, alt:p.coverAlt, caption:p.coverCaption || p.title + ' · cover artwork'}] : [];
+    }
+    return id==='concept-art' ? concepts : byId(id)?.gallery || [];
+  }
+  function galleryGroups(p) {
+    const groups = new Map();
+    (p.gallery || []).forEach((item,i)=>{
+      const g = item.group || 'Visual evidence';
+      if (!groups.has(g)) groups.set(g,[]);
+      groups.get(g).push(mediaFigure(item,i,p.id));
+    });
+    if (!groups.size) return '';
+    return `<section class="case-gallery-section" aria-label="Project visual evidence"><div class="subhead"><h3>Visual breakdown</h3><p>Open any image to zoom and explore its details.</p></div>${Array.from(groups,([label,tiles])=>`<div class="evidence-group">${groups.size>1?`<h4>${esc(label)}</h4>`:''}<div class="case-gallery${p.isArt?' case-gallery--art':''}">${tiles.join('')}</div></div>`).join('')}</section>`;
+  }
+  function videoMarkup(url,title) {
+    if (!source(url)) return '';
+    if (/\.(mp4|webm|ogv)(\?.*)?$/i.test(url)) return `<div class="case-video"><video controls preload="metadata" playsinline aria-label="${esc(title)}"><source src="${esc(url)}">Your browser does not support this video.</video></div>`;
+    return /^https:\/\//i.test(url) ? `<div class="case-video"><iframe src="${esc(url)}" title="${esc(title)}" loading="lazy" allowfullscreen></iframe></div>` : '';
   }
 
-  function openProject(id) {
-    const p = projects.find(item => item.id === id);
-    if (!p) return;
+  function lockPage() {
+    if (savedY !== null) return;
+    savedY = window.scrollY;
+    document.body.style.setProperty('--page-lock-y',`-${savedY}px`);
+    document.body.classList.add('dialog-open');
+    document.documentElement.classList.add('dialog-lock');
+  }
+  function unlockPageIfDone() {
+    if (modal.open || gallery.open || savedY === null) return;
+    const y = savedY; savedY = null;
+    document.body.classList.remove('dialog-open');
+    document.body.style.removeProperty('--page-lock-y');
+    document.documentElement.classList.remove('dialog-lock');
+    const old = document.documentElement.style.scrollBehavior;
+    document.documentElement.style.scrollBehavior='auto';
+    window.scrollTo(0,y);
+    requestAnimationFrame(()=>{document.documentElement.style.scrollBehavior=old;});
+  }
+  function pauseVideos() { modalBody.querySelectorAll('video').forEach(v=>v.pause()); }
+  function restoreFocus(element) { if (element?.isConnected) element.focus({preventScroll:true}); }
+
+  function openProject(id, trigger) {
+    const p = byId(id); if (!p) return;
+    const wasOpen = modal.open;
+    if (!wasOpen) caseTrigger = trigger || document.activeElement;
+    pauseVideos();
     modalBody.dataset.mediaProject = p.id;
-    const repo = safeExternal(p.repoUrl);
+    const coverGalleryId = p.coverStandalone ? p.id + '::cover' : p.id;
+    const coverIndex = p.coverStandalone ? 0 : (p.gallery||[]).findIndex(it=>it.src===(p.coverGallerySrc||p.cover));
+    const coverImage = renderImage(p.cover,p.coverAlt);
+    const coverMarkup = coverIndex>=0 ? `<button type="button" class="case-cover-image" data-gallery-project="${esc(coverGalleryId)}" data-index="${coverIndex}" aria-label="Enlarge ${esc(p.title)} cover">${coverImage}<span class="enlarge-indicator" aria-hidden="true">⤢</span></button>` : `<div class="case-cover-image">${coverImage}</div>`;
     const play = safeExternal(p.playUrl);
-    const clip = p.video && (/^https:\/\//i.test(p.video) || /^(assets\/|\.\/)/i.test(p.video)) ? p.video : '';
-    const videoBlock = clip ? (/\.(mp4|webm|ogv)(\?.*)?$/i.test(clip) ? `<div class="case-video"><video controls preload="none" playsinline><source src="${esc(clip)}">Your browser does not support this video.</video></div>` : `<div class="case-video"><iframe src="${esc(clip)}" title="${esc(p.title)} gameplay or walkthrough" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>`) : `<div class="video-placeholder"><span class="play-icon">▶</span><strong>Gameplay / walkthrough footage</strong><p>Video placeholder — add a real clip in <code>assets/videos/</code> and update this project’s <code>video</code> field in <code>assets/js/projects.js</code>.</p></div>`;
-    const extraVideoBlock = p.extraVideo && /^assets\/videos\/[a-z0-9_./-]+\.mp4$/i.test(p.extraVideo) ? `<div class="subhead selected-extra-heading"><h3>Wireframe turntable</h3></div><div class="case-video"><video controls preload="none" playsinline><source src="${esc(p.extraVideo)}" type="video/mp4">Your browser does not support this video.</video></div>` : '';
-    const playBlock = (p.isArt || p.videoOnly) ? '' : play ? `<a class="button button-primary" href="${esc(play)}" target="_blank" rel="noopener">PLAY MY GAME <span aria-hidden="true">↗</span></a>` : `<span class="button button-disabled" aria-disabled="true">PLAY MY GAME · DEMO LINK COMING SOON</span>`;
-    const repoBlock = repo ? `<a class="text-link" href="${esc(repo)}" target="_blank" rel="noopener">View project repository ↗</a>` : '';
-    const relatedBlock = (Array.isArray(p.relatedProjects) ? p.relatedProjects : []).filter(item => item && projects.some(project => project.id === item.id)).map(item => `<button type="button" class="text-link project-text-link" data-open-project="${esc(item.id)}">${esc(item.label)} <span aria-hidden="true">↗</span></button>`).join('');
-    modalBody.innerHTML = `<div class="case-hero${p.isArt ? ' case-hero--art' : ''}"><img src="${esc(p.cover)}" alt="${esc(p.coverAlt)}"><div class="case-hero-shade"></div><div class="case-title"><p class="eyebrow">${esc(p.category)} · ${esc(p.status)}</p><h2>${esc(p.title)}</h2><p>${esc(p.engine)} <span>·</span> ${esc(p.duration)}</p></div></div><div class="case-body"><div class="case-lead"><p>${esc(p.summary)}</p><div class="case-actions">${playBlock}${repoBlock}${relatedBlock}</div></div><div class="case-columns"><section><p class="eyebrow">MY RESPONSIBILITIES</p><p>${esc(p.role)}</p></section><section><p class="eyebrow">CHALLENGE & APPROACH</p><p><strong>Challenge:</strong> ${esc(p.challenge)}</p><p><strong>Approach:</strong> ${esc(p.approach)}</p></section></div><section class="case-video-section"><div class="subhead"><p class="eyebrow">IN MOTION</p><h3>${esc(p.videoHeading || 'See the project working')}</h3></div>${videoBlock}${extraVideoBlock}</section><section class="case-gallery-section"><div class="subhead"><p class="eyebrow">VISUAL BREAKDOWN</p><h3>Details, process & implementation</h3></div><div class="case-gallery${p.isArt ? ' case-gallery--art' : ''}${p.id === 'arena-shooter' ? ' case-gallery--arena' : ''}">${p.gallery.map((item,i)=>mediaFigure(item,i,p)).join('')}</div></section><div class="case-columns"><section><p class="eyebrow">FUNCTIONALITY / RESULTS</p><p>${esc(p.result)}</p><ul>${p.features.map(f=>`<li>${esc(f)}</li>`).join('')}</ul></section><section><p class="eyebrow">TOOLS</p><div class="tool-tags">${p.tools.map(t=>`<span>${esc(t)}</span>`).join('')}</div><p class="timeline-note"><strong>Timeline:</strong> ${esc(p.duration)}</p></section></div><p class="case-footnote">Media slots are clearly labeled until real project evidence is added. This page does not claim in-browser playability.</p></div>`;
-    if (!modal.open) modal.showModal();
-    modal.scrollTop = 0;
-    document.body.classList.add('dialog-open');
-    modal.querySelector('.case-close').focus();
+    const repo = safeExternal(p.repoUrl);
+    const links = [
+      play&&!p.isArt ? `<a class="button button-primary" href="${esc(play)}" target="_blank" rel="noopener">Play the game ↗</a>` : '',
+      repo ? `<a class="text-link" href="${esc(repo)}" target="_blank" rel="noopener">Project repository ↗</a>` : '',
+      ...(Array.isArray(p.relatedProjects)?p.relatedProjects:[]).filter(item=>byId(item.id)).map(item=>`<button type="button" class="text-link project-text-link" data-open-project="${esc(item.id)}">${esc(item.label)} ↗</button>`)
+    ].filter(Boolean).join('');
+    const videos = videoMarkup(p.video,p.videoHeading||p.title+' demonstration');
+    const extra = videoMarkup(p.extraVideo,p.title+' wireframe turntable');
+    modalBody.innerHTML = `<div class="case-header" data-project="${esc(p.id)}">${coverMarkup}
+      <div class="case-heading"><p class="eyebrow">${esc(p.category)}</p><h2>${esc(p.title)}</h2><p class="case-meta">${esc(p.status)} · ${esc(p.engine)}</p><p class="case-timeline">${esc(p.duration)}</p></div></div>
+      <div class="case-body"><div class="case-lead"><p>${esc(p.summary)}</p>${p.accessNote?`<p class="case-access-note">${esc(p.accessNote)}</p>`:''}${links?`<div class="case-actions">${links}</div>`:''}</div>
+      <div class="case-columns"><section><h3>My responsibilities</h3><p>${esc(p.role)}</p></section><section><h3>Challenge &amp; approach</h3><p><strong>Challenge:</strong> ${esc(p.challenge)}</p><p><strong>Approach:</strong> ${esc(p.approach)}</p></section></div>
+      ${videos||extra?`<section class="case-video-section"><div class="subhead"><h3>${esc(p.videoHeading||'In motion')}</h3></div>${videos}${extra?`<div class="subhead selected-extra-heading"><h4>Wireframe turntable</h4></div>${extra}`:''}</section>`:''}
+      ${galleryGroups(p)}
+      <div class="case-columns case-results"><section><h3>Results &amp; functionality</h3><p>${esc(p.result)}</p><ul>${(p.features||[]).map(f=>`<li>${esc(f)}</li>`).join('')}</ul></section><section><h3>Tools &amp; workflows</h3><div class="tool-tags">${(p.tools||[]).map(t=>`<span>${esc(t)}</span>`).join('')}</div></section></div></div>`;
+    document.querySelector('#case-dialog-title').textContent = p.title;
+    if (!wasOpen) { lockPage(); modal.showModal(); }
+    modalBody.scrollTop = 0;
+    caseClose.focus({preventScroll:true});
+    requestAnimationFrame(()=>{modalBody.scrollTop=0;});
   }
 
-  function openGallery(projectId, index) {
-    const items = projectId === 'concept-art' ? concepts : projects.find(item => item.id === projectId)?.gallery;
-    if (!items || !items.length) return;
-    activeGallery = items;
-    activeIndex = Number(index) || 0;
-    showGalleryItem();
-    gallery.showModal();
-    document.body.classList.add('dialog-open');
+  const clamp = (v,l,h) => Math.max(l,Math.min(h,v));
+  function applyTransform() {
+    const limitX = Math.max(0,(fittedW*scale-stage.clientWidth)/2);
+    const limitY = Math.max(0,(fittedH*scale-stage.clientHeight)/2);
+    panX = clamp(panX,-limitX,limitX); panY = clamp(panY,-limitY,limitY);
+    img.style.transform = `translate3d(${panX}px,${panY}px,0) scale(${scale})`;
+    zoomReset.textContent = Math.round(scale*100)+'%';
+    zoomOut.disabled = !imageReady || scale<=1.001;
+    zoomIn.disabled = !imageReady || scale>=4.999;
+    zoomReset.disabled = !imageReady || scale<=1.001;
+    stage.classList.toggle('is-zoomed',scale>1.001);
+  }
+  function fitImage() {
+    if (!gallery.open || !imageReady || !img.naturalWidth) return;
+    const factor = Math.min(stage.clientWidth/img.naturalWidth,stage.clientHeight/img.naturalHeight);
+    fittedW = img.naturalWidth*factor;
+    fittedH = img.naturalHeight*factor;
+    img.style.width=fittedW+'px'; img.style.height=fittedH+'px';
+    applyTransform();
+  }
+  function resetZoom() { scale=1; panX=panY=0; applyTransform(); }
+  function zoomTo(value, anchorX=stage.clientWidth/2, anchorY=stage.clientHeight/2) {
+    if (!imageReady) return;
+    const old=scale, target=clamp(value,1,5);
+    const x=anchorX-stage.clientWidth/2, y=anchorY-stage.clientHeight/2;
+    panX=x-(x-panX)*target/old;
+    panY=y-(y-panY)*target/old;
+    scale=target; applyTransform();
   }
   function showGalleryItem() {
-    const item = activeGallery[activeIndex];
-    const img = gallery.querySelector('figure img');
-    img.src = item.src; img.alt = item.alt;
-    gallery.querySelector('figcaption').textContent = item.caption;
-    gallery.querySelector('.lightbox-prev').disabled = activeGallery.length < 2;
-    gallery.querySelector('.lightbox-next').disabled = activeGallery.length < 2;
+    const item=activeGallery[activeIndex]; if(!item) return;
+    points.clear(); drag=null; pinch=null; hadMultiple=false; lastTap=0;
+    imageReady=false; fittedW=fittedH=0; resetZoom();
+    viewerError.hidden=true; img.hidden=false;
+    img.alt=item.alt || item.caption || '';
+    caption.textContent=item.caption || '';
+    count.textContent=`${activeIndex+1} / ${activeGallery.length}`;
+    prev.disabled=next.disabled=activeGallery.length<2;
+    img.src=source(item.src);
+    if(img.complete && img.naturalWidth){imageReady=true;requestAnimationFrame(fitImage);}
   }
-  function closeDialogs() {
-    if (!modal.open && !gallery.open) document.body.classList.remove('dialog-open');
+  function openGallery(projectId,index,trigger) {
+    const items=getGallery(projectId); if(!items.length) return;
+    activeGallery=items;activeIndex=clamp(Number(index)||0,0,items.length-1);
+    galleryTrigger=trigger||document.activeElement;
+    if(!gallery.open){ lockPage(); gallery.showModal(); }
+    showGalleryItem();lightboxClose.focus({preventScroll:true});
+    requestAnimationFrame(fitImage);
+  }
+  function stepImage(delta) {
+    if(activeGallery.length>1){activeIndex=(activeIndex+delta+activeGallery.length)%activeGallery.length;showGalleryItem();}
   }
 
-  renderProjects();
-  if (conceptGrid) conceptGrid.innerHTML = concepts.map((item, i) => mediaFigure(item, i, {id: 'concept-art'})).join('');
-  document.querySelectorAll('.filter').forEach(button => button.addEventListener('click', () => {
-    document.querySelectorAll('.filter').forEach(item => item.classList.toggle('active', item === button));
+  img.addEventListener('load',()=>{imageReady=true;viewerError.hidden=true;img.hidden=false;fitImage();});
+  img.addEventListener('error',()=>{imageReady=false;img.hidden=true;viewerError.hidden=false;applyTransform();});
+  new ResizeObserver(()=>fitImage()).observe(stage);
+  const localPoint=e=>{const r=stage.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top};};
+  const pair=()=>{const [a,b]=[...points.values()];return {distance:Math.hypot(a.x-b.x,a.y-b.y),x:(a.x+b.x)/2,y:(a.y+b.y)/2};};
+  stage.addEventListener('pointerdown',e=>{
+    if(e.button!==0&&e.pointerType==='mouse')return;
+    e.preventDefault(); const pt=localPoint(e); points.set(e.pointerId,pt);
+    try{stage.setPointerCapture(e.pointerId);}catch{}
+    if(points.size===1){drag={start:pt,last:pt,time:performance.now()};hadMultiple=false;}
+    else if(points.size===2){hadMultiple=true;pinch=pair();}
+  });
+  stage.addEventListener('pointermove',e=>{
+    if(!points.has(e.pointerId))return;
+    const pt=localPoint(e);points.set(e.pointerId,pt);
+    if(points.size===2&&pinch){const current=pair();if(pinch.distance>0) zoomTo(scale*current.distance/pinch.distance,pinch.x,pinch.y);
+      panX+=current.x-pinch.x;panY+=current.y-pinch.y;applyTransform();pinch=current;
+    }else if(points.size===1&&drag){if(scale>1.001){panX+=pt.x-drag.last.x;panY+=pt.y-drag.last.y;applyTransform();}drag.last=pt;}
+  });
+  function finishPointer(e,cancelled=false) {
+    if(!points.has(e.pointerId))return;
+    const pt=localPoint(e), before=points.size;
+    points.delete(e.pointerId);
+    try{if(stage.hasPointerCapture(e.pointerId))stage.releasePointerCapture(e.pointerId);}catch{}
+    if(points.size===1){const p=[...points.values()][0];drag={start:p,last:p,time:performance.now()};pinch=null;return;}
+    if(!cancelled&&before===1&&drag&&!hadMultiple){
+      const dx=pt.x-drag.start.x,dy=pt.y-drag.start.y;
+      if(scale<=1.001 && Math.abs(dx)>48 && Math.abs(dx)>Math.abs(dy)*1.25) stepImage(dx<0?1:-1);
+      else if(e.pointerType==='touch'&&Math.hypot(dx,dy)<12&&performance.now()-drag.time<300){
+        const now=performance.now();if(now-lastTap<320){zoomTo(scale>1.001?1:2.5,pt.x,pt.y);lastTap=0;}else lastTap=now;
+      }
+    }
+    if(!points.size){drag=null;pinch=null;hadMultiple=false;}
+  }
+  stage.addEventListener('pointerup',e=>finishPointer(e));
+  stage.addEventListener('pointercancel',e=>finishPointer(e,true));
+  stage.addEventListener('lostpointercapture',e=>{if(points.has(e.pointerId))finishPointer(e,true);});
+  stage.addEventListener('dblclick',e=>{const p=localPoint(e);zoomTo(scale>1.001?1:2.5,p.x,p.y);});
+  stage.addEventListener('wheel',e=>{if(!gallery.open)return;e.preventDefault();const p=localPoint(e);zoomTo(scale*Math.exp(-e.deltaY*.002),p.x,p.y);},{passive:false});
+
+  renderProjects();renderAssets();
+  conceptGrid.innerHTML=concepts.map((item,i)=>mediaFigure(item,i,'concept-art')).join('');
+  document.querySelectorAll('.filter').forEach(button=>button.addEventListener('click',()=>{
+    document.querySelectorAll('.filter').forEach(b=>{b.classList.toggle('active',b===button);b.setAttribute('aria-pressed',String(b===button));});
     renderProjects(button.dataset.filter);
   }));
-  document.addEventListener('click', event => {
-    const open = event.target.closest('[data-open-project]');
-    if (open) openProject(open.dataset.openProject);
-    const tile = event.target.closest('.gallery-tile');
-    if (tile) openGallery(tile.dataset.project, tile.dataset.index);
+  document.addEventListener('click',event=>{
+    const tile=event.target.closest('[data-gallery-project]');
+    if(tile){openGallery(tile.dataset.galleryProject,tile.dataset.index,tile);return;}
+    const open=event.target.closest('[data-open-project]');
+    if(open)openProject(open.dataset.openProject,open);
   });
-  modal.querySelector('.case-close').addEventListener('click', () => modal.close());
-  modal.addEventListener('close', () => { modalBody.querySelectorAll('video').forEach(video => video.pause()); closeDialogs(); });
-  modal.addEventListener('click', e => { if (e.target === modal) modal.close(); });
-  gallery.querySelector('.lightbox-close').addEventListener('click', () => gallery.close());
-  gallery.querySelector('.lightbox-prev').addEventListener('click', () => { activeIndex = (activeIndex - 1 + activeGallery.length) % activeGallery.length; showGalleryItem(); });
-  gallery.querySelector('.lightbox-next').addEventListener('click', () => { activeIndex = (activeIndex + 1) % activeGallery.length; showGalleryItem(); });
-  gallery.addEventListener('close', closeDialogs);
-  gallery.addEventListener('click', e => { if (e.target === gallery) gallery.close(); });
-  document.addEventListener('keydown', e => { if (gallery.open && e.key === 'ArrowRight') { activeIndex = (activeIndex + 1) % activeGallery.length; showGalleryItem(); } if (gallery.open && e.key === 'ArrowLeft') { activeIndex = (activeIndex - 1 + activeGallery.length) % activeGallery.length; showGalleryItem(); } });
+  caseClose.addEventListener('click',()=>modal.close());
+  modal.addEventListener('close',()=>{pauseVideos();if(gallery.open)gallery.close();unlockPageIfDone();restoreFocus(caseTrigger);});
+  modal.addEventListener('click',e=>{if(e.target===modal)modal.close();});
+  // Native Escape is handled by the topmost dialog. Do not close both.
+  lightboxClose.addEventListener('click',()=>gallery.close());
+  gallery.addEventListener('close',()=>{points.clear();drag=pinch=null;unlockPageIfDone();restoreFocus(galleryTrigger);});
+  prev.addEventListener('click',()=>stepImage(-1));
+  next.addEventListener('click',()=>stepImage(1));
+  zoomIn.addEventListener('click',()=>zoomTo(scale*1.5));
+  zoomOut.addEventListener('click',()=>zoomTo(scale/1.5));
+  zoomReset.addEventListener('click',resetZoom);
+  gallery.addEventListener('keydown',e=>{
+    if(e.key==='ArrowRight'){e.preventDefault();stepImage(1);}
+    else if(e.key==='ArrowLeft'){e.preventDefault();stepImage(-1);}
+    else if(e.key==='+'||e.key==='='){e.preventDefault();zoomTo(scale*1.5);}
+    else if(e.key==='-'){e.preventDefault();zoomTo(scale/1.5);}
+    else if(e.key==='0'){e.preventDefault();resetZoom();}
+  });
 
-  const menu = document.querySelector('.menu-toggle');
-  const nav = document.querySelector('.primary-nav');
-  menu.addEventListener('click', () => { const open = menu.getAttribute('aria-expanded') !== 'true'; menu.setAttribute('aria-expanded', String(open)); nav.classList.toggle('is-open', open); });
-  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { menu.setAttribute('aria-expanded','false'); nav.classList.remove('is-open'); }));
-
-  const reveal = new IntersectionObserver(entries => entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('is-visible'); reveal.unobserve(entry.target); } }), {threshold: .1});
-  const observeReveals = () => document.querySelectorAll('.capability, .breakdown-card, .project-card, .tool-feature, .about-copy').forEach(el => reveal.observe(el));
-  observeReveals();
-  document.querySelectorAll('.filter').forEach(button => button.addEventListener('click', () => requestAnimationFrame(observeReveals)));
+  const menu=document.querySelector('.menu-toggle'),nav=document.querySelector('.primary-nav');
+  function setMenu(open){menu.setAttribute('aria-expanded',String(open));nav.classList.toggle('is-open',open);}
+  menu.addEventListener('click',()=>setMenu(menu.getAttribute('aria-expanded')!=='true'));
+  nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.open&&!gallery.open)setMenu(false);});
 })();

@@ -9,8 +9,9 @@
   <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/styles.css?v=violet-readable-3">
   <link rel="stylesheet" href="assets/css/coral-teal.css?v=skorvex-studio-1">
-  <script defer src="assets/js/projects.js?v=forge-v30-complete-1"></script>
-  <script defer src="assets/js/main.js?v=forge-v30-complete-1"></script>
+  <link rel="stylesheet" href="assets/css/portfolio-refine.css?v=portfolio-forge-v31-20261218">
+  <script defer src="assets/js/projects.js?v=portfolio-forge-v31-20261218"></script>
+  <script defer src="assets/js/main.js?v=portfolio-forge-v31-20261218"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -18,177 +19,82 @@
     <a class="brand" href="#home" aria-label="Kasie Smith home"><span class="brand-mark">KS</span><span>KASIE SMITH</span></a>
     <button class="menu-toggle" aria-expanded="false" aria-controls="primary-nav"><span></span><span></span><span></span><b class="sr-only">Open navigation</b></button>
     <nav id="primary-nav" class="primary-nav" aria-label="Main navigation">
-      <a href="#projects">Projects</a><a href="#modeling">3D Art</a><a href="#concept-art">Concept Art</a><a href="#technical-work">Process</a><a href="#tools">Tools</a><a href="#skills">Skills</a><a href="#about">About</a><a href="#resume">Resume</a><a class="nav-contact" href="#contact">Contact</a>
+      <a href="#projects">Projects</a><a href="#modeling">3D Art</a><a href="#concept-art">Concept Art</a><a href="#about">About</a><a href="#resume">Résumé</a><a class="nav-contact" href="#contact">Contact</a>
     </nav>
   </header>
 
   <main id="main">
     <section class="hero" id="home" aria-label="Introduction">
-      <button class="hero-art" type="button" data-open-project="skorvex" aria-label="Explore the Skorvex model shown in Echoes of Aethalgard">
+      <button class="hero-art" type="button" data-open-project="echoes-aethalgard" aria-label="Explore the Echoes of Aethalgard environment and integrated assets">
         <img src="assets/images/arena-shooter/gameplay.jpg" alt="Skorvex mechanical scorpion displayed in an outdoor Unreal Engine environment with other scene assets" fetchpriority="high" decoding="async">
-        <span class="hero-caption">Skorvex in Echoes of Aethalgard <span aria-hidden="true">↗</span></span>
+        <span class="hero-caption">Echoes of Aethalgard · in-engine scene <span aria-hidden="true">↗</span></span>
       </button>
       <div class="hero-copy">
         <div class="hero-accent" aria-hidden="true"><i></i><i></i><i></i></div>
         <p class="eyebrow">Unreal Engine · Game Development</p>
         <h1>Art meets<br>interaction.</h1>
-        <p class="hero-intro">Building worlds, creating their assets, developing materials, and connecting gameplay systems in Unreal Engine.</p>
-        <div class="hero-actions"><a class="button button-primary" href="#work">Explore my work <span aria-hidden="true">→</span></a><a class="button button-quiet" href="#contact">Get in touch</a></div>
+        <p class="hero-intro">I build playable worlds, 3D assets, and Blueprint gameplay in Unreal Engine, along with tools for asset production.</p>
+        <div class="hero-actions"><a class="button button-primary" href="#projects">Explore my work <span aria-hidden="true">→</span></a><a class="button button-quiet" href="#contact">Get in touch</a></div>
         <div class="hero-node" aria-hidden="true"><span></span><span></span><span></span></div>
       </div>
     </section>
 
-    <section class="section work-overview" id="work" aria-labelledby="work-overview-heading">
-      <div class="section-heading"><div><p class="eyebrow">Featured work</p><h2 id="work-overview-heading">Experiences, not just assets.</h2></div><a class="text-link" href="#projects">View all projects <span aria-hidden="true">→</span></a></div>
-      <p class="work-intro">Explore the world, the gameplay, and the assets that bring the environment to life.</p>
-      <div class="work-grid">
-        <button class="work-tile" type="button" data-open-project="echoes-aethalgard"><img loading="lazy" decoding="async" src="assets/images/HighresScreenshot00024.png" alt="Lake and surrounding forest in Echoes of Aethalgard"><span class="work-tile-copy"><strong>Echoes of Aethalgard</strong><small>World building &amp; environment design</small></span></button>
-        <button class="work-tile" type="button" data-open-project="forgotten-sanctum"><img loading="lazy" decoding="async" src="assets/images/forgotten-sanctum/nine-room-overview.jpg" alt="The nine interconnected textured puzzle rooms of Forgotten Sanctum, viewed from above"><span class="work-tile-copy"><strong>Forgotten Sanctum</strong><small>Level design &amp; Blueprint gameplay</small></span></button>
-        <button class="work-tile" type="button" data-open-project="skorvex"><img loading="lazy" decoding="async" src="assets/images/skorvex-studio/studio-0029.jpg" alt="Skorvex mechanical scorpion, AI-assisted studio relighting"><span class="work-tile-copy"><strong>Skorvex</strong><small>Hard-surface modeling &amp; materials</small></span></button>
-      </div>
-    </section>
-
-    <section class="section projects-section" id="projects">
-      <div class="section-heading"><div><p class="eyebrow">Game projects &amp; case studies</p><h2>Built to be experienced.</h2></div><p class="section-note">Independent game prototypes, an explorable world, 3D assets, a team project, and production tools. Each case study explains my role and the work behind it.</p></div>
-      <div class="project-filters" role="group" aria-label="Filter projects"><button class="filter active" data-filter="all">All work</button><button class="filter" data-filter="environment">Environment</button><button class="filter" data-filter="blueprint">Blueprints</button><button class="filter" data-filter="modeling">3D Modeling</button><button class="filter" data-filter="tools">Tools</button></div>
+    <section class="section projects-section" id="projects" aria-labelledby="projects-heading">
+      <span id="work" class="legacy-anchor" aria-hidden="true"></span><span id="technical-work" class="legacy-anchor" aria-hidden="true"></span><span id="tools" class="legacy-anchor" aria-hidden="true"></span>
+      <div class="section-heading"><div><p class="eyebrow">Selected work</p><h2 id="projects-heading">Games &amp; production tools.</h2></div><p class="section-note">Explore the design decisions, implementation, and results of each project.</p></div>
+      <div class="project-filters" role="group" aria-label="Filter projects"><button type="button" class="filter active" data-filter="all" aria-pressed="true">All projects</button><button type="button" class="filter" data-filter="environment" aria-pressed="false">Environment</button><button type="button" class="filter" data-filter="blueprint" aria-pressed="false">Gameplay</button><button type="button" class="filter" data-filter="tools" aria-pressed="false">Tools</button></div>
       <div class="project-grid" id="project-grid" aria-live="polite"></div>
     </section>
 
-    <section class="section artwork-section" id="modeling">
-      <div class="section-heading"><div><p class="eyebrow">3D MODELING &amp; TECHNICAL ART</p><h2>Designed to <em>move.</em></h2></div><p class="section-note">From mechanical forms to texture development, I build assets with their next production stages in mind.</p></div>
-      <article class="model-feature">
-        <button class="model-preview" data-open-project="skorvex" aria-label="Explore Skorvex"><img loading="lazy" src="assets/images/skorvex-studio/studio-0029.jpg" alt="Skorvex mechanical scorpion, AI-assisted studio relighting"><span>EXPLORE THE MODEL ↗</span></button>
-        <div class="model-copy"><p class="eyebrow">MECHANICAL CREATURE · WORK IN PROGRESS</p><h3>Skorvex</h3><p class="skorvex-studio-note">AI-assisted studio relighting; original renders and turntable in the case study.</p><p>A mechanical scorpion built from articulated components, with separate hinges and joints designed for a future rigging workflow.</p><div class="cap-tags"><span>Hard-surface modeling</span><span>UV mapping</span><span>Texturing</span><span>Mechanical articulation</span></div><button class="button button-primary" data-open-project="skorvex">Explore Skorvex ↗</button></div>
-      </article>
-      <!-- BEGIN SELECTED ASSETS -->
-      <div class="selected-asset-heading"><div><p class="eyebrow">SELECTED 3D ASSETS</p><h3>Exploring <em>form &amp; detail.</em></h3></div><p>Creature models, environmental landmarks and prop studies. Explore the renders, geometry and UV evidence available for each asset.</p></div>
-      <div class="selected-asset-grid">
-          <article class="selected-asset-card">
-            <button class="selected-asset-image" data-open-project="oblivion-gate" aria-label="Explore Oblivion Gate"><img loading="lazy" decoding="async" src="assets/images/Oblivion Gate- Front.png" alt="Oblivion Gate · front render"><span aria-hidden="true">EXPLORE ↗</span></button>
-            <div class="selected-asset-copy"><p class="eyebrow">Environment asset</p><h4>Oblivion Gate</h4><button class="text-link project-text-link" data-open-project="oblivion-gate">View asset breakdown ↗</button></div>
-          </article>
-          <article class="selected-asset-card">
-            <button class="selected-asset-image" data-open-project="scrapbeak" aria-label="Explore Scrapbeak"><img loading="lazy" decoding="async" src="assets/images/selected-assets/scrapbeak-topology.png" alt="Front and side topology views"><span aria-hidden="true">EXPLORE ↗</span></button>
-            <div class="selected-asset-copy"><p class="eyebrow">Creature modeling</p><h4>Scrapbeak</h4><button class="text-link project-text-link" data-open-project="scrapbeak">View asset breakdown ↗</button></div>
-          </article>
-          <article class="selected-asset-card">
-            <button class="selected-asset-image" data-open-project="controller" aria-label="Explore Custom Game Controller"><img loading="lazy" decoding="async" src="assets/images/selected-assets/controller-perspective.png" alt="Controller · perspective render"><span aria-hidden="true">EXPLORE ↗</span></button>
-            <div class="selected-asset-copy"><p class="eyebrow">Prop &amp; surface design</p><h4>Custom Game Controller</h4><button class="text-link project-text-link" data-open-project="controller">View asset breakdown ↗</button></div>
-          </article>
-          <article class="selected-asset-card">
-            <button class="selected-asset-image" data-open-project="fantasy-prop" aria-label="Explore Fantasy Weapon"><img loading="lazy" decoding="async" src="assets/images/selected-assets/fantasy-prop-perspective.jpg" alt="Fantasy weapon · perspective render"><span aria-hidden="true">EXPLORE ↗</span></button>
-            <div class="selected-asset-copy"><p class="eyebrow">Fantasy prop modeling</p><h4>Fantasy Weapon</h4><button class="text-link project-text-link" data-open-project="fantasy-prop">View asset breakdown ↗</button></div>
-          </article>
-          <article class="selected-asset-card">
-            <button class="selected-asset-image" data-open-project="bug-zapper" aria-label="Explore Bug Zapper"><img loading="lazy" decoding="async" src="assets/images/selected-assets/bug-zapper-render.jpg" alt="Bug zapper · shaded render"><span aria-hidden="true">EXPLORE ↗</span></button>
-            <div class="selected-asset-copy"><p class="eyebrow">Hard-surface prop</p><h4>Bug Zapper</h4><button class="text-link project-text-link" data-open-project="bug-zapper">View asset breakdown ↗</button></div>
-          </article>
-      </div>
-      <!-- END SELECTED ASSETS -->
-
+    <section class="section artwork-section" id="modeling" aria-labelledby="modeling-heading">
+      <div class="section-heading"><div><p class="eyebrow">3D modeling &amp; technical art</p><h2 id="modeling-heading">Form &amp; function.</h2></div><p class="section-note">Hard-surface models, creatures, props and material studies. Open each asset for its breakdown.</p></div>
+      <div class="selected-asset-grid" id="asset-grid"></div>
     </section>
 
-    <section class="section artwork-section" id="concept-art">
-      <div class="section-heading"><div><p class="eyebrow">CONCEPT ART &amp; VISUAL DEVELOPMENT</p><h2>Where ideas <em>take shape.</em></h2></div><p class="section-note">Character and creature concepts that establish visual identity before the next stage of production. Select an image to examine it in detail.</p></div>
+    <section class="section artwork-section" id="concept-art" aria-labelledby="concept-heading">
+      <div class="section-heading"><div><p class="eyebrow">Concept art</p><h2 id="concept-heading">Where ideas take shape.</h2></div><p class="section-note">Character and creature exploration. Tap or click to enlarge.</p></div>
       <div class="concept-grid" id="concept-grid" aria-label="Concept art gallery"></div>
     </section>
 
-    
-
-    <section class="section technical-section" id="technical-work">
-      <div class="section-heading"><div><p class="eyebrow">PROCESS &amp; BREAKDOWNS</p><h2>Show the <em>work behind the work.</em></h2></div><p class="section-note">A closer look at the art, systems and tools behind my projects. Explore each case study for the process, implementation and results.</p></div>
-      <div class="breakdown-grid technical-evidence-grid">
-        <article class="breakdown-card technical-evidence-card">
-          <div class="technical-evidence-media" aria-label="Gameplay programming examples">
-          <figure><img loading="lazy" decoding="async" src="assets/images/Screenshot 2026-12-01 144435.png" alt="Room timer and progression Blueprint"><figcaption>Room timer and progression Blueprint</figcaption></figure>
-          <figure><img loading="lazy" decoding="async" src="assets/images/Screenshot 2026-12-01 144616.png" alt="Door unlocking and interaction Blueprint"><figcaption>Door unlocking and interaction Blueprint</figcaption></figure>
-          </div>
-          <div class="technical-evidence-copy">
-            <p class="technical-evidence-kicker"><span>01</span> BLUEPRINT SYSTEMS</p>
-            <h3>Gameplay programming</h3>
-            <p>Forgotten Sanctum uses Blueprint timers, puzzle interactions and door progression to manage a nine-room gameplay loop.</p>
-            <button class="text-link project-text-link" data-open-project="forgotten-sanctum">Explore gameplay systems <span aria-hidden="true">↗</span></button>
-            <button class="text-link project-text-link arena-technical-link" data-open-project="arena-shooter">Explore arena combat &amp; pickups <span aria-hidden="true">↗</span></button>
-          </div>
-        </article>
-        <article class="breakdown-card technical-evidence-card">
-          <div class="technical-evidence-media" aria-label="Mechanical modeling &amp; texturing examples">
-          <figure><img loading="lazy" decoding="async" src="assets/images/skorvex-studio/studio-0029.jpg" alt="Skorvex, AI-assisted studio relighting"><figcaption>Skorvex · AI-assisted studio relighting</figcaption></figure>
-          <figure><img loading="lazy" decoding="async" src="assets/images/Skorvex-Arm-Diffuse.png" alt="Skorvex arm diffuse texture"><figcaption>Skorvex arm diffuse texture</figcaption></figure>
-          </div>
-          <div class="technical-evidence-copy">
-            <p class="technical-evidence-kicker"><span>02</span> 3D ASSET PIPELINE</p>
-            <h3>Mechanical modeling &amp; texturing</h3>
-            <p>Skorvex is built from separate mechanical components, with dedicated diffuse textures by body region and a turntable presentation. The model is prepared for future articulation.</p>
-            <button class="text-link project-text-link" data-open-project="skorvex">Explore the model breakdown <span aria-hidden="true">↗</span></button>
-          </div>
-        </article>
-        <article class="breakdown-card technical-evidence-card">
-          <div class="technical-evidence-media" aria-label="PBR generation &amp; selective editing examples">
-          <figure><img loading="lazy" decoding="async" src="assets/images/textureforge/workspace.png" alt="TextureForge generated material maps"><figcaption>TextureForge generated material maps</figcaption></figure>
-          <figure><img loading="lazy" decoding="async" src="assets/images/textureforge/editor.png" alt="TextureForge smart selection editor"><figcaption>TextureForge smart selection editor</figcaption></figure>
-          </div>
-          <div class="technical-evidence-copy">
-            <p class="technical-evidence-kicker"><span>03</span> MATERIAL DEVELOPMENT</p>
-            <h3>PBR generation &amp; selective editing</h3>
-            <p>TextureForge converts a diffuse image into editable material maps. Color-based selection, local corrections and packed ORM output give artists control over individual surface properties. Version 3.0 adds experimental OBJ seam-guided UV preparation.</p>
-            <button class="text-link project-text-link" data-open-project="textureforge">Explore the asset preparation studio <span aria-hidden="true">↗</span></button>
-          </div>
-        </article>
-        <article class="breakdown-card technical-evidence-card">
-          <div class="technical-evidence-media" aria-label="World building &amp; exploration examples">
-          <figure><img loading="lazy" decoding="async" src="assets/images/HighresScreenshot00024.png" alt="Lake and surrounding landscape"><figcaption>Lake and surrounding landscape</figcaption></figure>
-          <figure><img loading="lazy" decoding="async" src="assets/images/HighresScreenshot00027.png" alt="Forest path and foliage"><figcaption>Forest path and foliage</figcaption></figure>
-          </div>
-          <div class="technical-evidence-copy">
-            <p class="technical-evidence-kicker"><span>04</span> ENVIRONMENT &amp; LEVEL DESIGN</p>
-            <h3>World building &amp; exploration</h3>
-            <p>Echoes of Aethalgard demonstrates large-scale terrain development, foliage placement, natural landmarks and exploration routes within an Unreal Engine environment.</p>
-            <button class="text-link project-text-link" data-open-project="echoes-aethalgard">Explore the environment <span aria-hidden="true">↗</span></button>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section class="section tools-section" id="tools">
-      <div class="section-heading"><div><p class="eyebrow">TOOLS & SOFTWARE</p><h2>Making useful things <em>for real workflows.</em></h2></div><p class="section-note">My technical work also reaches beyond game projects: I build small tools to solve concrete production problems.</p></div>
-      <div class="tool-feature">
-        <div class="tool-art"><img loading="lazy" decoding="async" src="assets/images/textureforge/v3-ux-materials.png" alt="TextureForge v3.0 Materials workspace showing ten maps for the Forgotten Sanctum door"><span class="slot-label">V3.0 · MATERIAL WORKSPACE</span></div>
-        <div class="tool-copy"><p class="status-tag">V3.0 · ASSET PREPARATION STUDIO</p><h3>TextureForge</h3><p>An offline, browser-based asset preparation studio with a guided geometry-to-material workflow. The experimental UV workspace complements the existing PBR material engine.</p><ul><li>Experimental OBJ seam marking, UV unfolding and atlas packing</li><li>Ten material output types, including packed ORM</li><li>Smart color selection, local masks and recoloring</li><li>Native-resolution output and downscale presets through 8K</li></ul><p>Production example: the Forgotten Sanctum interior door, from map generation and targeted emissive recoloring to the in-engine result.</p><button data-open-project="textureforge" class="text-link project-text-link">View the project case study <span aria-hidden="true">↗</span></button><br><button type="button" class="text-link project-text-link" data-open-project="forgotten-sanctum">See the door in Forgotten Sanctum <span aria-hidden="true">↗</span></button></div>
-      </div>
-      <div class="tool-mini-grid"><div><span>UNREAL ENGINE</span><strong>Environment, gameplay & materials</strong></div><div><span>3D PRODUCTION</span><strong>Modeling, UV mapping & texturing</strong></div><div><span>CIVIL 3D AUTOMATION</span><strong>FOXSCAN / FOXLOCATE Drawing Auditor prototype with HTML and JSON audit output</strong></div></div>
-    </section>
-
-    <section class="section capability-section" id="skills">
-      <div class="section-heading"><div><p class="eyebrow">WHAT I BRING</p><h2>Art, systems, <em>and the bridge between.</em></h2></div><p class="section-note">I’m strongest where level flow, visual development, and interactive logic meet.</p></div>
-      <div class="skill-jump" aria-label="Jump to skill breakdowns"><a href="#environment-level-design">Environment & Level Design</a><a href="#blueprint-programming">Blueprint Programming</a><a href="#modeling-uv">3D Modeling & UV</a><a href="#pbr-materials">PBR Materials</a><a href="#technical-work">Technical Breakdowns</a></div>
-      <div class="capability-grid">
-        <article class="capability" id="environment-level-design"><span class="cap-number">01</span><h3>Environment & level design</h3><p>World building, room layouts, player routing, landmarks, terrain, collision, and spaces designed around how people move through them.</p><div class="cap-tags"><span>World building</span><span>Blockout</span><span>Player flow</span><span>UE5</span></div></article>
-        <article class="capability" id="blueprint-programming"><span class="cap-number">02</span><h3>Blueprint gameplay</h3><p>Interactive systems built and troubleshot in Unreal Blueprints, from puzzle states and timers to damage, doors, pickups, HUD connections, and progression.</p><div class="cap-tags"><span>Blueprints</span><span>Gameplay logic</span><span>UI integration</span><span>Debugging</span></div></article>
-        <article class="capability" id="modeling-uv"><span class="cap-number">03</span><h3>3D modeling & UV mapping</h3><p>Modeling and UV preparation, with selected examples showing how assets are unwrapped, textured, and brought into an Unreal scene.</p><div class="cap-tags"><span>3D modeling</span><span>UV mapping</span><span>Asset pipeline</span></div></article>
-        <article class="capability" id="pbr-materials"><span class="cap-number">04</span><h3>PBR materials & texturing</h3><p>Material setup and PBR texturing, with technical breakdowns that show the maps actually used and how they read in-engine.</p><div class="cap-tags"><span>PBR materials</span><span>Material setup</span><span>Texture work</span></div></article>
-        <article class="capability"><span class="cap-number">05</span><h3>Technical problem-solving</h3><p>I learn unfamiliar workflows quickly, isolate issues, test changes in context, and keep moving toward a working result on accelerated project timelines.</p><div class="cap-tags"><span>Iteration</span><span>Integration</span><span>Testing</span><span>Documentation</span></div></article>
-      </div>
-    </section>
-
-    <section class="section about-section" id="about">
-      <div class="about-mark" aria-hidden="true">KS</div><div class="about-copy"><p class="eyebrow">ABOUT KASIE</p><h2>Curious by default.<br><em>Persistent in the build.</em></h2><p>I’m an Unreal Engine developer and technical artist with a background in civil CAD design, focused on real-time environments, level design, Blueprint gameplay, 3D assets and production tools. I’m comfortable learning a new workflow, working through unfamiliar technical problems, and turning an idea into a functional prototype.</p><p>My projects are built on accelerated production schedules, often around six weeks of substantial development alongside work and school. I want my portfolio to show the actual decisions, iterations, and systems behind each result.</p><div class="about-facts"><div><span>DEGREE</span><strong>B.A. Game Art &amp; Development<br><small>Southern New Hampshire University · expected April 2027</small></strong></div><div><span>FOCUS</span><strong>Environment design · level design · Blueprint gameplay</strong></div><div><span>ENGINE</span><strong>Unreal Engine 5</strong></div></div>
-      <section class="software-toolkit" id="software-toolkit" aria-labelledby="software-title">
-        <p class="eyebrow">SOFTWARE &amp; WORKFLOWS</p>
-        <h3 id="software-title">My software toolkit.</h3>
-        <p class="software-intro">Applications I’m comfortable working with across game development, 3D production, visual design, and professional technical workflows.</p>
-        <div class="software-grid">
+    <section class="section about-section" id="about" aria-labelledby="about-heading">
+      <div class="about-copy">
+        <p class="eyebrow">About Kasie</p>
+        <h2 id="about-heading">Technical artist &amp; developer.</h2>
+        <p>I’m an Unreal Engine developer and technical artist with a background in civil CAD design. I design environments, gameplay systems, 3D assets, and tools, with an emphasis on connecting creative decisions to working prototypes.</p>
+        <div class="about-facts">
+          <div><span>EDUCATION</span><strong>B.A. Game Art &amp; Development<br><small>Southern New Hampshire University · expected April 2027</small></strong></div>
+          <div><span>ENGINE</span><strong>Unreal Engine 5</strong></div>
+          <div><span>FOCUS</span><strong>Environment design · level design · Blueprint gameplay</strong></div>
+        </div>
+        <div class="experience-block" id="experience">
+          <p class="eyebrow">Professional experience</p>
+          <h3>Founder &amp; Owner-Operator</h3>
+          <p class="experience-company">Elite Mobile Detailing · Two years</p>
+          <p>Built and operated a mobile detailing company, hired an additional employee, managed day-to-day business operations, and earned 17+ five-star reviews with no one-star reviews.</p>
+        </div>
+        <div class="skills-compact" id="skills">
+          <h3>Core capabilities</h3>
+          <div class="cap-tags"><span id="environment-level-design">Environment &amp; level design</span><span id="blueprint-programming">Blueprint gameplay</span><span id="modeling-uv">3D modeling &amp; UV mapping</span><span id="pbr-materials">PBR materials &amp; texturing</span><span>Integration &amp; technical problem-solving</span></div>
+          <p class="compact-note">Additional workflow development: FOXSCAN / FOXLOCATE Civil 3D Drawing Auditor prototype with HTML and JSON audit output.</p>
+        </div>
+        <details class="software-toolkit" id="software-toolkit">
+          <summary>Software toolkit &amp; workflows</summary>
+          <div class="software-grid">
           <article class="software-group"><h4>Game development &amp; 3D</h4><ul><li>Unreal Engine 5</li><li>Autodesk 3ds Max</li><li>Autodesk Maya</li><li>Adobe Substance 3D Painter</li><li>Arnold Renderer</li></ul></article>
           <article class="software-group"><h4>Visual design &amp; illustration</h4><ul><li>Adobe Photoshop</li><li>Adobe Illustrator</li><li>Adobe InDesign</li><li>Adobe Acrobat</li></ul></article>
           <article class="software-group"><h4>Motion &amp; media production</h4><ul><li>Adobe Premiere Pro</li><li>Adobe After Effects</li><li>Adobe Animate</li><li>Adobe Media Encoder</li></ul></article>
           <article class="software-group"><h4>Development &amp; engineering</h4><ul><li>Git &amp; GitHub</li><li>Git LFS</li><li>Git Bash</li><li>Autodesk Civil 3D</li><li>AutoCAD</li></ul></article>
         </div>
         <div class="software-built"><span>MY OWN SOFTWARE</span><button class="text-link project-text-link" type="button" data-open-project="textureforge">TextureForge · Asset Preparation Studio <span aria-hidden="true">↗</span></button></div>
-      </section></div>
+        </details>
+        <aside class="presentation-note" id="presentation-note" aria-label="Presentation and development note">
+          <strong>Presentation note.</strong> Skorvex’s studio views use AI-assisted relighting; the original renders, turntable and component textures are separately identified. AI also supported selected material workflows and TextureForge implementation; I directed the design, requirements, integration and iterative testing.
+        </aside>
+      </div>
     </section>
 
     <section class="section resume-section" id="resume" aria-labelledby="resume-heading">
-      <div class="section-heading"><div><p class="eyebrow">PROFESSIONAL RÉSUMÉ</p><h2 id="resume-heading">Experience, <em>at a glance.</em></h2></div><p class="section-note">Choose the format that works best for your review, from a visual portfolio résumé to a print-friendly or application-ready PDF.</p></div>
+      <div class="section-heading"><div><p class="eyebrow">PROFESSIONAL RÉSUMÉ</p><h2 id="resume-heading">Experience, <em>at a glance.</em></h2></div><p class="section-note">Three versions for digital review, printing, and applications.</p></div>
       <div class="resume-cards">
         <article class="resume-card">
           <a class="resume-preview" href="assets/documents/Kasie-Smith-Resume-Visual.pdf" target="_blank" rel="noopener" aria-label="Open Digital edition PDF"><img loading="lazy" decoding="async" src="assets/images/resume/visual.webp" alt="Preview of Kasie Smith's digital edition résumé"></a>
@@ -207,8 +113,26 @@
 
     <section class="contact-section" id="contact"><div><p class="eyebrow">LET'S TALK ABOUT THE WORK</p><h2>Have a role that fits?</h2><p>Reach me directly about junior level design, environment art, Blueprint, or Unreal Engine development opportunities.</p></div><div class="contact-actions"><a class="button button-primary" href="mailto:kasiesmith2015@gmail.com">Email Kasie</a><a class="button button-outline" href="https://www.behance.net/gallery/254381589/Five-Worlds-One-Artist-3D-Game-Design-Portfolio" target="_blank" rel="noopener">Current Behance portfolio</a><a class="text-link" href="https://github.com/Kasie-Smith" target="_blank" rel="noopener">GitHub profile ↗</a><a class="text-link resume-link" href="#resume">View résumé options ↗</a></div></section>
   </main>
-  <footer class="site-footer"><a class="brand" href="#home"><span class="brand-mark">KS</span><span>KASIE SMITH</span></a><p>Unreal Engine game development portfolio · 2026</p><a href="#home">Back to top ↑</a></footer>
-  <dialog class="lightbox" id="lightbox" aria-label="Image viewer"><button class="lightbox-close" aria-label="Close image viewer">×</button><button class="lightbox-prev" aria-label="Previous image">‹</button><figure><img src="" alt=""><figcaption></figcaption></figure><button class="lightbox-next" aria-label="Next image">›</button></dialog>
-  <dialog class="case-modal" id="case-modal" aria-label="Project case study"><button class="case-close" aria-label="Close project details">×</button><div id="case-content"></div></dialog>
+  <footer class="site-footer"><a class="brand" href="#home"><span class="brand-mark">KS</span><span>KASIE SMITH</span></a><p>© 2026 Kasie Smith. All rights reserved.</p><a href="#home">Back to top ↑</a></footer>
+  <dialog class="case-modal" id="case-modal" aria-labelledby="case-dialog-title">
+    <header class="case-topbar"><span id="case-dialog-title">Project case study</span><button type="button" class="case-close" aria-label="Close project details">Close <span aria-hidden="true">×</span></button></header>
+    <div id="case-content" class="case-scroll" tabindex="0"></div>
+  </dialog>
+  <dialog class="lightbox" id="lightbox" aria-label="Full-screen image viewer">
+    <header class="viewer-toolbar">
+      <span id="viewer-count" class="viewer-count" aria-live="polite">1 / 1</span>
+      <div class="viewer-zoom" role="group" aria-label="Image zoom"><button type="button" data-zoom="out" aria-label="Zoom out">−</button><button type="button" data-zoom="reset" aria-label="Reset zoom">100%</button><button type="button" data-zoom="in" aria-label="Zoom in">+</button></div>
+      <button type="button" class="lightbox-close" aria-label="Close image viewer">Close <span aria-hidden="true">×</span></button>
+    </header>
+    <div class="viewer-stage" id="viewer-stage" role="group" aria-label="Image, pinch or drag to zoom and pan" tabindex="0">
+      <img id="viewer-image" alt="" draggable="false">
+      <p id="viewer-error" class="viewer-error" hidden>Image could not load. Check your connection or try the next image.</p>
+    </div>
+    <footer class="viewer-bottom">
+      <button type="button" class="lightbox-prev" aria-label="Previous image">‹ <span>Prev</span></button>
+      <div class="viewer-caption-wrap"><p id="viewer-caption" aria-live="polite"></p><p class="viewer-help">Swipe to browse · pinch or use + to zoom</p></div>
+      <button type="button" class="lightbox-next" aria-label="Next image"><span>Next</span> ›</button>
+    </footer>
+  </dialog>
 </body>
 </html>

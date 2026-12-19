@@ -638,3 +638,105 @@ window.PORTFOLIO_CONCEPT_ART.push({"src": "assets/images/selected-assets/seraphy
   front(sanctum, [inScene, close, refine]);
   addRelated(sanctum, "textureforge", "Explore the material pipeline in TextureForge");
 })();
+
+/* PORTFOLIO REFINEMENT — PUBLIC SHOWCASE ONLY */
+(() => {
+  const projects = window.PORTFOLIO_PROJECTS;
+  const get = id => projects.find(p => p.id === id);
+  const prepend = (p, item) => { p.gallery = [item, ...p.gallery.filter(g => g.src !== item.src)]; };
+  const cover = (p, path, alt, full = path) => { p.cover = path; p.coverAlt = alt; p.coverGallerySrc = full; };
+  const forge = get('textureforge');
+  cover(forge, 'assets/images/covers/textureforge-materials.webp', 'TextureForge material workspace showing the ten output maps for the Forgotten Sanctum door', 'assets/images/textureforge/v3-ux-materials.png');
+  forge.cardSummary = 'My asset-preparation studio: seam-guided UV tools, editable PBR maps and an offline material workflow used in Forgotten Sanctum.';
+  forge.role = 'Defined the tool concept, workflow, interface, feature requirements and iterative testing. Designed the geometry-to-material workflow to solve practical asset-production problems in my own game projects.';
+  forge.accessNote = 'Development showcase. The application source and future beta builds are private; no public software download is provided.';
+  forge.playUrl = ''; forge.repoUrl = '';
+  forge.gallery = forge.gallery.map(g => ({...g, group: g.caption.startsWith('v2.4') ? 'Earlier development · v2.4' : 'Current workflow · v3.0'}));
+
+  const echoes = get('echoes-aethalgard');
+  cover(echoes, 'assets/images/covers/echoes-environment.webp', 'Updated forest path, layered foliage and wildflowers leading toward Forgotten Sanctum in Echoes of Aethalgard', 'assets/images/covers/echoes-full.webp');
+  echoes.cardSummary = 'A large explorable Unreal world: terrain, forests, lakes, landmarks and the connected Forgotten Sanctum quest.';
+  prepend(echoes, {src:'assets/images/covers/echoes-full.webp', alt:echoes.coverAlt, caption:'December environment iteration · layered vegetation, wildflowers and player routing toward the Sanctum.'});
+  echoes.relatedProjects = [{id:'forgotten-sanctum',label:'Explore the integrated puzzle quest'}];
+
+  const sanctum = get('forgotten-sanctum');
+  cover(sanctum, 'assets/images/forgotten-sanctum/nine-room-overview.jpg', 'Roof-off view of the nine connected puzzle rooms, color-coded doors and floor materials');
+  sanctum.cardSummary = 'A complete nine-room puzzle quest with color-matching interactions, collectibles, timed progression and custom materials.';
+  sanctum.role = sanctum.role.replace('using AI-assisted workflows and my TextureForge software','using my TextureForge software and material-development workflows');
+  sanctum.approach = sanctum.approach.replace('through an AI-assisted workflow using TextureForge','using TextureForge');
+  sanctum.gallery = sanctum.gallery.map(g => ({...g, caption:g.caption.replace('AI-assisted and TextureForge-developed wall material','Wall material · TextureForge development'), group:/Blueprint|Main menu/i.test(g.caption) ? 'Gameplay systems & interface' : /material development|wall material|texture development|cube01|selective|localized/i.test(g.caption) ? 'Material development' : 'Level layout & in-engine results'}));
+  // Group related evidence together without removing any real item.
+  const sanctumGroups = ['Level layout & in-engine results','Gameplay systems & interface','Material development'];
+  sanctum.gallery.sort((a,b)=>sanctumGroups.indexOf(a.group)-sanctumGroups.indexOf(b.group));
+
+  const arena = get('arena-shooter');
+  cover(arena,'assets/images/covers/arena-gameplay.webp','Arena Shooter gameplay footage showing a health pickup, health HUD, outdoor arena and player crosshair');
+  arena.cardSummary = 'Blueprint gameplay prototype with movement, combat, AI, health, scoring, HUD feedback and pickups.';
+  prepend(arena,{src:arena.cover,alt:arena.coverAlt,caption:'Recorded gameplay still · health pickup, HUD and arena traversal (cropped to game viewport).'});
+  arena.gallery = arena.gallery.map(g=>({...g, group:/Blueprint/i.test(g.caption)?'Blueprint implementation':'Gameplay evidence'}));
+
+  const bio = get('biohazard-section-2319');
+  cover(bio,'assets/images/covers/biohazard-material.webp','In-development Biohazard cave-wall material showing green emissive contamination and biohazard symbols','assets/images/biohazard/material-test.webp');
+  bio.cardSummary = 'Team prototype: cave environment, room and tunnel integration, collision, material setup and production coordination.';
+  bio.role += ' Coordinated task tracking and integration across the team.';
+  bio.result = 'Integrated a five-room environment and connected selected gameplay systems in the team prototype. The included material test and graph document my environment material work; the full gameplay build is not presented here.';
+  // Remove only production placeholders from the visible gallery. Files and
+  // underlying historical project data are not deleted.
+  bio.gallery = [
+    {src:'assets/images/biohazard/material-test.webp',alt:bio.coverAlt,caption:'Environment material test · emissive contamination and biohazard wall pattern, in development.',group:'Material implementation'},
+    {src:'assets/images/biohazard/material-graph.png',alt:'Unreal Engine material graph MAT_R1 with texture samples, tiling, emissive, roughness, normal and ambient occlusion connections',caption:'MAT_R1 · Unreal material graph documenting tiling and connected texture maps.',kind:'texture',group:'Material implementation'},
+    ...bio.gallery.filter(g=>!/(?:cover|placeholder)\.svg$/i.test(g.src))
+  ];
+
+  const model = get('skorvex');
+  model.assetOnly = true;
+  model.coverAlt = 'Skorvex mechanical scorpion · studio presentation, three-quarter view';
+  model.summary = 'A mechanical scorpion built from separate articulated components, with dedicated texture work and a turntable presentation. Its construction anticipates future rigging and animation.';
+  model.gallery = model.gallery.map(g => {
+    const studio = g.src.includes('/skorvex-studio/');
+    return {...g, alt:g.alt.replace(/, AI-assisted studio relighting/i, ', enhanced studio presentation'), caption:g.caption.replace(/ · AI-assisted studio relighting/i,' · studio presentation'), group:studio?'Enhanced studio presentation':'Original modeling evidence'};
+  });
+
+  const scrap = get('scrapbeak');
+  // Keep the paired topology views as the clear asset cover; the shaded
+  // render and wireframe remain separately available at original aspect.
+  scrap.coverGallerySrc = scrap.cover;
+})();
+
+/* TEXTUREFORGE v3.1 — chronological, screenshots-only development showcase. */
+(() => {
+  const forge = window.PORTFOLIO_PROJECTS.find(p => p.id === 'textureforge');
+  if (!forge) return;
+  const prior = forge.gallery;
+  const workflow = 'Current workflow · v3.1';
+  const image = (file, alt, caption) => ({
+    src: 'assets/images/textureforge/v31-' + file + '.png', alt, caption,
+    kind: 'texture', group: workflow
+  });
+  const earlier = prior.find(g => g.src.endsWith('/door-closeup.jpg'));
+  forge.cover = 'assets/images/textureforge/portfolio-cover.jpg';
+  forge.coverAlt = 'TextureForge PBR material authoring cover artwork: Biohazard Section 2319 Room 3 door with a layered display of material maps';
+  forge.coverStandalone = true;
+  forge.coverCaption = 'Portfolio cover artwork · Biohazard: Section 2319 and its material-map presentation. The following case-study screenshots document the actual software.';
+  delete forge.coverGallerySrc;
+  forge.status = 'v3.1 · asset preparation studio';
+  forge.summary = 'An offline asset-preparation studio designed to unify seam-guided UV preparation and editable PBR material generation. The guided workflow begins with either an OBJ model or a source texture, then progresses through the optional UV workspace, materials, refinement and export. Version 3.1 introduces target-resolution scaling and adjustable edge enhancement for exports.';
+  forge.cardSummary = 'My asset-preparation studio: optional seam-guided UVs, editable PBR maps, localized material refinement and target-resolution export.';
+  forge.approach = forge.approach.replace('The December 18 production example applies the redesigned material and refinement workspaces to a Forgotten Sanctum door, with a localized recolor and matching emissive output.', 'The v3.1 walkthrough uses the built-in cube to demonstrate the optional UV path, followed by the Biohazard Room 3 door diffuse to demonstrate material generation and emissive refinement. Export presets now scale the longest edge to a target resolution while retaining the image proportions; adjustable edge enhancement reinforces existing edges before map generation.');
+  forge.features = forge.features.map(f => f.startsWith('Native-resolution export') ?
+    'Original/native resolution or 8K, 4K, 2K and 1K longest-edge targets with proportional upscaling or downscaling; adjustable upscale edge enhancement; 8-bit PNG, ZIP and supported-browser folder export' : f);
+  forge.result = 'The v3.1 built-in cube test generated six UV charts, 64.6% triangle coverage at 2048 px, 8 px chart bounding-box spacing and reported 1.00× maximum edge-ratio distortion. The Room 3 door demonstration generated ten material previews from a resized 1536 × 1536 source. The export screenshot shows an 8192 × 8192 target configuration, not a completed 8K export; upscaling cannot recover missing source detail. Earlier testing exported OBJ and SVG/PNG UV guides and produced a ten-map ZIP in a separate 128 px diffuse smoke test. The UV workspace remains experimental; complex-mesh reliability and high-resolution exports require further testing. The earlier Forgotten Sanctum in-engine example shows the material workflow applied to a playable game project.';
+  forge.accessNote = 'Private software in development. This case study includes presentation artwork and screenshots only; no application, source code or public beta access.';
+  forge.playUrl = ''; forge.repoUrl = ''; forge.video = ''; forge.extraVideo = '';
+  forge.gallery = [
+    image('01-start', 'TextureForge v3.1 Choose your starting point, with model and texture entry options', '01 Import · Choose your starting point. Begin with a 3D model or go straight to a source texture.'),
+    image('02-uv-import', 'The Anvil OBJ import workspace with a built-in test cube option', '02 UVs · Import your model (optional). Inspect OBJ geometry before creating a UV layout.'),
+    image('03-seams', 'The Anvil built-in cube with marked orange boundary seams and seam tools', '02 UVs · Define your UV regions. Choose and inspect the seams that determine the charts. Built-in cube demonstration.'),
+    image('04-layout', 'The Anvil generated UV layout with six colored charts and numerical validation metrics', '02 UVs · Unwrap and review. Pack six charts into a 2048 px atlas and inspect coverage, padding and distortion.'),
+    image('05-materials', 'TextureForge material workspace showing ten PBR map previews for the Biohazard Room 3 door', '03 Materials · Build your materials. Generate and inspect ten map types from the Room 3 door diffuse; adjust individual channels.'),
+    image('06-refine', 'TextureForge Refine workspace with mint mask overlay on the Biohazard door and red emissive result', '04 Refine · Inspect targeted material selections and the generated emissive map side by side.'),
+    image('07-export', 'TextureForge v3.1 Export workspace displaying map selection, 8192 pixel target resolution and upscale edge enhancement', '05 Export · Choose maps, target resolution and edge enhancement. Example: 8K target selected; export not run at this size.')
+  ];
+  if (earlier) forge.gallery.push({...earlier, group:'Earlier production example · Forgotten Sanctum', caption:'In-engine result · earlier door emblem and trim refined in TextureForge and applied in Unreal Engine.'});
+  forge.gallery.push(...prior.filter(g => g.group === 'Earlier development · v2.4'));
+})();
