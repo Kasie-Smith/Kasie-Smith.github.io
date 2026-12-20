@@ -750,3 +750,22 @@ window.PORTFOLIO_CONCEPT_ART.push({"src": "assets/images/selected-assets/seraphy
   if (earlier) forge.gallery.push({...earlier, group:'Earlier production example · Forgotten Sanctum', caption:'In-engine result · earlier door emblem and trim refined in TextureForge and applied in Unreal Engine.'});
   forge.gallery.push(...prior.filter(g => g.group === 'Earlier development · v2.4'));
 })();
+
+/* GAME PROJECT COVER ART — keep original gameplay and modeling evidence separate. */
+(() => {
+  const covers = {
+    'echoes-aethalgard': ['echoes-title.webp', 'Echoes of Aethalgard title artwork featuring the lake, shoreline and Oblivion Gate'],
+    'forgotten-sanctum': ['sanctum-title.webp', 'Forgotten Sanctum title artwork featuring the emblem door, stone puzzle chamber and colored collectible cubes'],
+    'arena-shooter': ['arena-title.webp', 'Arena Shooter title artwork featuring the Skorvex mechanical scorpion in the outdoor arena'],
+    'biohazard-section-2319': ['biohazard-title.webp', 'Biohazard: Section 2319 title artwork featuring the Room 3 door and red emissive contamination']
+  };
+  for (const project of window.PORTFOLIO_PROJECTS) {
+    const cover = covers[project.id];
+    if (!cover) continue;
+    project.cover = 'assets/images/covers/' + cover[0];
+    project.coverAlt = cover[1];
+    project.coverStandalone = true;
+    project.coverCaption = project.title + ' · promotional cover, AI-assisted presentation based on original in-engine imagery. Original development evidence is shown separately in the visual breakdown.';
+    delete project.coverGallerySrc;
+  }
+})();

@@ -1,0 +1,190 @@
+/* Portfolio surface hierarchy — retain the existing artwork, typography and
+   Coral + Teal identity, with wider rails and clearer visual boundaries. */
+:root {
+  --max: 1640px;
+  --page-rail: clamp(12px, 2.7vw, 44px);
+  --page-pad: clamp(18px, 2.25vw, 36px);
+  --line: #a3c0b9;
+  --frame: #91b3ab;
+  --card-edge: #9ab9b2;
+  --surface-muted: #f3f7f4;
+  --shadow-card: 0 2px 4px #153c3c0e, 0 7px 16px -5px #153c3c2b;
+  --shadow-section: 0 2px 3px #153c3c0a, 0 8px 24px -10px #153c3c30;
+}
+html, body {
+  background: #eeefea;
+}
+body {
+  background-image: linear-gradient(145deg, #e6eee8 0, #f1efe7 36rem, #eeefea 70rem);
+  background-repeat: no-repeat;
+}
+.site-header {
+  background: #fbfcf9f5;
+  border-bottom: 1px solid var(--frame);
+  box-shadow: 0 4px 14px #153c3c14;
+  padding-inline: max(var(--page-rail), calc((100vw - var(--max)) / 2 + var(--page-pad)));
+}
+.primary-nav .nav-contact, .menu-toggle {
+  border-color: #609e95;
+}
+@media (min-width: 1051px) {
+  .primary-nav { gap: clamp(1rem, 2vw, 2.15rem); }
+}
+.hero, main > .section, .contact-section, .site-footer {
+  width: min(var(--max), calc(100% - 2 * var(--page-rail)));
+  max-width: var(--max);
+  margin-inline: auto;
+}
+.hero {
+  padding: clamp(1rem, 2vw, 1.8rem) 0 0;
+  gap: clamp(.8rem, 1.7vw, 1.6rem);
+}
+.hero-art {
+  border: 1px solid var(--frame);
+  box-shadow: var(--shadow-card);
+}
+.hero-copy {
+  border: 1px solid #77ada4;
+  box-shadow: inset 0 0 0 5px #c4e5dd, var(--shadow-card);
+  background: linear-gradient(135deg, #f1faf6, #e3f2ed);
+}
+.hero-art .hero-caption {
+  border: 1px solid #c5ba9a;
+}
+main > .section, .contact-section {
+  position: relative;
+  margin-block: clamp(1rem, 1.8vw, 1.65rem);
+  padding: var(--page-pad);
+  border: 1px solid var(--frame);
+  border-radius: 18px;
+  background: #f9faf7;
+  box-shadow: var(--shadow-section), inset 0 1px 0 #fff;
+}
+main > .section:nth-of-type(odd) {
+  background: #f2f7f4;
+}
+.section-heading {
+  border-bottom: 1px solid #aec7c0;
+  padding-bottom: .95rem;
+  margin-bottom: 1.15rem;
+}
+.section-heading .eyebrow, .about-copy > .eyebrow {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+}
+.section-heading .eyebrow::before, .about-copy > .eyebrow::before {
+  content: "";
+  display: block;
+  width: 21px;
+  height: 4px;
+  border-radius: 2px;
+  background: #cd776a;
+}
+.section-note { max-width: 430px; }
+.project-grid {
+  gap: clamp(.85rem, 1.35vw, 1.35rem);
+}
+.selected-asset-grid, .concept-grid, .resume-cards {
+  gap: clamp(.75rem, 1.1vw, 1.15rem);
+}
+.project-card, .asset-card, .gallery-tile, .resume-card {
+  border: 1px solid var(--card-edge);
+  box-shadow: var(--shadow-card);
+  background: #fff;
+  transition: border-color .2s, box-shadow .2s;
+}
+.project-card--feature {
+  background: #e8f4ee;
+  border-color: #82aea4;
+}
+.project-card .project-cover, .asset-media, .gallery-tile .gallery-thumb {
+  border-bottom: 1px solid #93b0a9;
+}
+.project-card--feature .project-cover {
+  border-bottom: 0;
+}
+@media (min-width: 641px) {
+  .project-card--feature .project-cover { border-right: 1px solid #93b0a9; }
+}
+.project-card-copy { padding: clamp(1rem, 1.45vw, 1.55rem); }
+.project-card .card-bottom {
+  border-top: 1px solid #afc6bf;
+  padding-top: .45rem;
+}
+.project-filters .filter { border-color: #92b5ac; }
+.project-filters .filter[aria-pressed="true"] {
+  background: #17675f;
+  border-color: #17675f;
+  color: #fff;
+}
+.asset-copy, .gallery-tile .gallery-caption { background: #fff; }
+.asset-view {
+  border-top: 1px solid #c1d4ce;
+  padding-top: .65rem;
+}
+.asset-copy small { margin-bottom: .4rem; }
+.resume-preview { border-color: #a3c0b9; }
+.about-facts, .experience-block, .software-toolkit,
+.software-group, .software-built, .case-columns section {
+  border-color: var(--card-edge);
+  box-shadow: 0 2px 6px #153c3c12;
+}
+.about-facts { background: #e8f3ee; }
+.experience-block { border-left: 5px solid #398e83; }
+.presentation-note { border-left: 3px solid #83aaa1; }
+.contact-section {
+  background: linear-gradient(140deg, #e0f1e9, #f2f7f1);
+}
+.case-modal[open] { border-color: #759e96; box-shadow: 0 16px 52px #153c3c40; }
+.case-topbar, .case-gallery-section, .case-video-section, .case-columns {
+  border-color: #aec7c0;
+}
+.analytics-preferences { border-color: var(--frame); }
+.site-footer { padding: .75rem var(--page-pad) 1.5rem; border-top: 1px solid #a8c0b9; }
+.site-footer .analytics-footer-actions a { color: var(--teal-dark); font-weight: 700; }
+@media (hover: hover) {
+  .project-card:hover, .asset-card:hover, .gallery-tile:hover, .resume-card:hover {
+    border-color: #478d83;
+    box-shadow: 0 3px 7px #153c3c17, 0 10px 22px -6px #153c3c3b;
+    transform: none;
+  }
+}
+@media (max-width: 850px) {
+  :root { --page-pad: 18px; }
+  .hero-copy { min-height: 0; }
+  .site-header { padding-inline: var(--page-rail); }
+  .primary-nav { background: #fbfcf9; }
+}
+@media (max-width: 640px) {
+  :root { --page-rail: 10px; --page-pad: 12px; }
+  main > .section, .contact-section { border-radius: 14px; margin-block: 14px; }
+  .hero { padding-top: 12px; gap: 12px; }
+  .hero-copy { padding: 1.25rem; }
+  .section-heading { padding-bottom: .75rem; margin-bottom: .8rem; }
+  .project-card--feature .project-cover { border-bottom: 1px solid #93b0a9; }
+  .selected-asset-grid, .concept-grid { gap: .65rem; }
+  .case-modal[open] { border: 0; }
+  .site-footer { padding: .8rem 0 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .project-card, .asset-card, .gallery-tile, .resume-card { transition: none; }
+}
+
+/* Present complete 16:9 game title artwork without stretching or cropping. */
+.project-card:is([data-project="echoes-aethalgard"],[data-project="forgotten-sanctum"],[data-project="arena-shooter"],[data-project="biohazard-section-2319"]) .project-cover img,
+.case-header:is([data-project="echoes-aethalgard"],[data-project="forgotten-sanctum"],[data-project="arena-shooter"],[data-project="biohazard-section-2319"]) .case-cover-image img {
+  object-fit: contain;
+  object-position: center;
+  background: #111716;
+  filter: none;
+  transform: none;
+}
+.case-header:is([data-project="echoes-aethalgard"],[data-project="forgotten-sanctum"],[data-project="arena-shooter"],[data-project="biohazard-section-2319"]) .case-cover-image {
+  aspect-ratio: 16/9;
+  background: #111716;
+}
+.case-header:is([data-project="echoes-aethalgard"],[data-project="forgotten-sanctum"],[data-project="arena-shooter"],[data-project="biohazard-section-2319"]) .case-cover-image .enlarge-indicator {
+  top: .45rem;
+  bottom: auto;
+}
