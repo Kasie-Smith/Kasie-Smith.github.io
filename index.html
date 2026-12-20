@@ -13,7 +13,8 @@
   <link rel="stylesheet" href="assets/css/analytics.css?v=1">
   <link rel="stylesheet" href="assets/css/portfolio-depth.css?v=2">
   <script defer src="assets/js/projects.js?v=game-covers-20261220"></script>
-  <script defer src="assets/js/main.js?v=portfolio-forge-v31-20261218"></script>
+  <script defer src="assets/js/media-previews.js?v=1"></script>
+  <script defer src="assets/js/main.js?v=optimization-1"></script>
   <script defer src="assets/js/analytics.js?v=1"></script>
 </head>
 <body>
@@ -29,7 +30,7 @@
   <main id="main">
     <section class="hero" id="home" aria-label="Introduction">
       <button class="hero-art" type="button" data-open-project="echoes-aethalgard" aria-label="Explore the Echoes of Aethalgard environment and integrated assets">
-        <img src="assets/images/arena-shooter/gameplay.jpg" alt="Skorvex mechanical scorpion displayed in an outdoor Unreal Engine environment with other scene assets" fetchpriority="high" decoding="async">
+        <img src="assets/images/optimized/3faa4c33707797d4-1440.webp" srcset="assets/images/optimized/3faa4c33707797d4-560.webp 560w, assets/images/optimized/3faa4c33707797d4-1440.webp 1440w" sizes="(max-width: 850px) 94vw, (min-width: 1700px) 950px, 58vw" data-original="assets/images/arena-shooter/gameplay.jpg" width="1653" height="976" alt="Skorvex mechanical scorpion displayed in an outdoor Unreal Engine environment with other scene assets" fetchpriority="high" decoding="async">
         <span class="hero-caption">Echoes of Aethalgard · in-engine scene <span aria-hidden="true">↗</span></span>
       </button>
       <div class="hero-copy">
@@ -68,12 +69,6 @@
           <div><span>EDUCATION</span><strong>B.A. Game Art &amp; Development<br><small>Southern New Hampshire University · expected April 2027</small></strong></div>
           <div><span>ENGINE</span><strong>Unreal Engine 5</strong></div>
           <div><span>FOCUS</span><strong>Environment design · level design · Blueprint gameplay</strong></div>
-        </div>
-        <div class="experience-block" id="experience">
-          <p class="eyebrow">Professional experience</p>
-          <h3>Founder &amp; Owner-Operator</h3>
-          <p class="experience-company">Elite Mobile Detailing · Two years</p>
-          <p>Built and operated a mobile detailing company, hired an additional employee, managed day-to-day business operations, and earned 17+ five-star reviews with no one-star reviews.</p>
         </div>
         <div class="skills-compact" id="skills">
           <h3>Core capabilities</h3>
@@ -135,6 +130,7 @@
     </header>
     <div class="viewer-stage" id="viewer-stage" role="group" aria-label="Image, pinch or drag to zoom and pan" tabindex="0">
       <img id="viewer-image" alt="" draggable="false">
+      <p id="viewer-loading" class="viewer-error" role="status" hidden>Loading full-resolution image…</p>
       <p id="viewer-error" class="viewer-error" hidden>Image could not load. Check your connection or try the next image.</p>
     </div>
     <footer class="viewer-bottom">

@@ -12,6 +12,7 @@
   const stage = document.querySelector('#viewer-stage');
   const img = document.querySelector('#viewer-image');
   const viewerError = document.querySelector('#viewer-error');
+  const viewerLoading = document.querySelector('#viewer-loading');
   const caption = document.querySelector('#viewer-caption');
   const count = document.querySelector('#viewer-count');
   const prev = gallery.querySelector('.lightbox-prev');
@@ -33,20 +34,42 @@
   const mainOrder = ['textureforge','echoes-aethalgard','forgotten-sanctum','arena-shooter','biohazard-section-2319'];
   const assetOrder = ['skorvex','oblivion-gate','scrapbeak','controller','fantasy-prop','bug-zapper'];
   const sortBy = (order, a, b) => (order.indexOf(a.id) < 0 ? 999 : order.indexOf(a.id)) - (order.indexOf(b.id) < 0 ? 999 : order.indexOf(b.id));
-  const renderImage = (src, alt, extra = '') => `<img loading="lazy" decoding="async" src="${esc(source(src))}" alt="${esc(alt)}" ${extra}>`;
+  const previews = window.PORTFOLIO_PREVIEWS || {};
+  const previewSizes = {
+    feature: '(max-width: 640px) 94vw, (min-width: 1700px) 980px, 58vw',
+    project: '(max-width: 640px) 94vw, (min-width: 1700px) 790px, 46vw',
+    asset: '(max-width: 640px) 46vw, (min-width: 1700px) 510px, 30vw',
+    gallery: '(max-width: 640px) 94vw, (max-width: 1050px) 44vw, 500px',
+    caseCover: '(max-width: 640px) 94vw, (max-width: 1050px) 52vw, 560px'
+  };
+  const renderImage = (src, alt, sizes = previewSizes.gallery) => {
+    const p = previews[src];
+    const responsive = p ? `data-original="${esc(source(src))}" width="${p.width}" height="${p.height}"${p.srcset ? ` srcset="${esc(p.srcset)}" sizes="${esc(sizes)}"` : ''}` : '';
+    return `<img loading="lazy" decoding="async" src="${esc(source(p?.src || src))}" alt="${esc(alt)}" ${responsive}>`;
+  };
+  // If a preview is missing, load the unchanged original instead.
+  document.addEventListener('error', event => {
+    const target = event.target;
+    if (!(target instanceof HTMLImageElement) || !target.dataset.original) return;
+    const original = target.dataset.original;
+    delete target.dataset.original;
+    target.removeAttribute('srcset');
+    target.removeAttribute('sizes');
+    target.src = source(original);
+  }, true);
   const mediaFigure = (item, index, projectId) => `<button type="button" class="gallery-tile${item.kind === 'texture' ? ' gallery-tile--texture' : ''}" data-gallery-project="${esc(projectId)}" data-index="${index}" aria-label="Enlarge: ${esc(item.caption)}"><span class="gallery-thumb">${renderImage(item.src,item.alt)}<span class="enlarge-indicator" aria-hidden="true">⤢</span></span><span class="gallery-caption">${esc(item.caption)}</span></button>`;
 
   function renderProjects(filter='all') {
     const items = projects.filter(p => !p.assetOnly && (filter === 'all' || p.filters?.includes(filter))).sort((a,b) => sortBy(mainOrder,a,b));
     grid.innerHTML = items.map(p => `<article class="project-card${p.id==='textureforge'?' project-card--feature':''}" data-project="${esc(p.id)}" id="project-${esc(p.id)}">
-      <button type="button" class="project-cover" data-open-project="${esc(p.id)}" aria-label="Open ${esc(p.title)} case study">${renderImage(p.cover,p.coverAlt,p.id==='textureforge'?'fetchpriority="high"':'')}</button>
+      <button type="button" class="project-cover" data-open-project="${esc(p.id)}" aria-label="Open ${esc(p.title)} case study">${renderImage(p.cover,p.coverAlt,p.id==='textureforge'?previewSizes.feature:previewSizes.project)}</button>
       <div class="project-card-copy"><div class="project-overline"><span>${esc(p.category)}</span></div>
       <h3><button type="button" class="title-button" data-open-project="${esc(p.id)}">${esc(p.title)}</button></h3>
       <p>${esc(p.cardSummary || p.summary)}</p><div class="card-bottom"><span>${esc(p.status)}</span>
       <button type="button" data-open-project="${esc(p.id)}" class="arrow-link">View case study <span aria-hidden="true">↗</span></button></div></div></article>`).join('');
   }
   function renderAssets() {
-    assetGrid.innerHTML = projects.filter(p=>p.assetOnly).sort((a,b)=>sortBy(assetOrder,a,b)).map(p=>`<article class="asset-card" data-project="${esc(p.id)}"><button type="button" class="asset-trigger" data-open-project="${esc(p.id)}" aria-label="Open ${esc(p.title)} asset breakdown"><span class="asset-media">${renderImage(p.cover,p.coverAlt)}</span><span class="asset-copy"><strong>${esc(p.title)}</strong><small>${esc(p.category)}</small><span class="asset-view">View breakdown <span aria-hidden="true">↗</span></span></span></button></article>`).join('');
+    assetGrid.innerHTML = projects.filter(p=>p.assetOnly).sort((a,b)=>sortBy(assetOrder,a,b)).map(p=>`<article class="asset-card" data-project="${esc(p.id)}"><button type="button" class="asset-trigger" data-open-project="${esc(p.id)}" aria-label="Open ${esc(p.title)} asset breakdown"><span class="asset-media">${renderImage(p.cover,p.coverAlt,previewSizes.asset)}</span><span class="asset-copy"><strong>${esc(p.title)}</strong><small>${esc(p.category)}</small><span class="asset-view">View breakdown <span aria-hidden="true">↗</span></span></span></button></article>`).join('');
   }
   function getGallery(id) {
     if (id.endsWith('::cover')) {
@@ -65,9 +88,9 @@
     if (!groups.size) return '';
     return `<section class="case-gallery-section" aria-label="Project visual evidence"><div class="subhead"><h3>Visual breakdown</h3><p>Open any image to zoom and explore its details.</p></div>${Array.from(groups,([label,tiles])=>`<div class="evidence-group">${groups.size>1?`<h4>${esc(label)}</h4>`:''}<div class="case-gallery${p.isArt?' case-gallery--art':''}">${tiles.join('')}</div></div>`).join('')}</section>`;
   }
-  function videoMarkup(url,title) {
+  function videoMarkup(url,title,poster) {
     if (!source(url)) return '';
-    if (/\.(mp4|webm|ogv)(\?.*)?$/i.test(url)) return `<div class="case-video"><video controls preload="metadata" playsinline aria-label="${esc(title)}"><source src="${esc(url)}">Your browser does not support this video.</video></div>`;
+    if (/\.(mp4|webm|ogv)(\?.*)?$/i.test(url)) return `<div class="case-video"><video controls preload="none" playsinline${poster ? ` poster="${esc(source(previews[poster]?.src || poster))}"` : ''} aria-label="${esc(title)}"><source src="${esc(url)}">Your browser does not support this video.</video></div>`;
     return /^https:\/\//i.test(url) ? `<div class="case-video"><iframe src="${esc(url)}" title="${esc(title)}" loading="lazy" allowfullscreen></iframe></div>` : '';
   }
 
@@ -100,7 +123,7 @@
     modalBody.dataset.mediaProject = p.id;
     const coverGalleryId = p.coverStandalone ? p.id + '::cover' : p.id;
     const coverIndex = p.coverStandalone ? 0 : (p.gallery||[]).findIndex(it=>it.src===(p.coverGallerySrc||p.cover));
-    const coverImage = renderImage(p.cover,p.coverAlt);
+    const coverImage = renderImage(p.cover,p.coverAlt,previewSizes.caseCover);
     const coverMarkup = coverIndex>=0 ? `<button type="button" class="case-cover-image" data-gallery-project="${esc(coverGalleryId)}" data-index="${coverIndex}" aria-label="Enlarge ${esc(p.title)} cover">${coverImage}<span class="enlarge-indicator" aria-hidden="true">⤢</span></button>` : `<div class="case-cover-image">${coverImage}</div>`;
     const play = safeExternal(p.playUrl);
     const repo = safeExternal(p.repoUrl);
@@ -109,8 +132,13 @@
       repo ? `<a class="text-link" href="${esc(repo)}" target="_blank" rel="noopener">Project repository ↗</a>` : '',
       ...(Array.isArray(p.relatedProjects)?p.relatedProjects:[]).filter(item=>byId(item.id)).map(item=>`<button type="button" class="text-link project-text-link" data-open-project="${esc(item.id)}">${esc(item.label)} ↗</button>`)
     ].filter(Boolean).join('');
-    const videos = videoMarkup(p.video,p.videoHeading||p.title+' demonstration');
-    const extra = videoMarkup(p.extraVideo,p.title+' wireframe turntable');
+    const videoPosters = {
+      'arena-shooter': 'assets/images/covers/arena-gameplay.webp',
+      'skorvex': 'assets/images/Skorvex-Turntable-0029.png',
+      'scrapbeak': 'assets/images/selected-assets/scrapbeak-render.jpg'
+    };
+    const videos = videoMarkup(p.video,p.videoHeading||p.title+' demonstration',videoPosters[p.id]);
+    const extra = videoMarkup(p.extraVideo,p.title+' wireframe turntable',p.id==='scrapbeak'?'assets/images/selected-assets/scrapbeak-wireframe.jpg':null);
     modalBody.innerHTML = `<div class="case-header" data-project="${esc(p.id)}">${coverMarkup}
       <div class="case-heading"><p class="eyebrow">${esc(p.category)}</p><h2>${esc(p.title)}</h2><p class="case-meta">${esc(p.status)} · ${esc(p.engine)}</p><p class="case-timeline">${esc(p.duration)}</p></div></div>
       <div class="case-body"><div class="case-lead"><p>${esc(p.summary)}</p>${p.accessNote?`<p class="case-access-note">${esc(p.accessNote)}</p>`:''}${links?`<div class="case-actions">${links}</div>`:''}</div>
@@ -158,13 +186,14 @@
     const item=activeGallery[activeIndex]; if(!item) return;
     points.clear(); drag=null; pinch=null; hadMultiple=false; lastTap=0;
     imageReady=false; fittedW=fittedH=0; resetZoom();
-    viewerError.hidden=true; img.hidden=false;
+    viewerError.hidden=true; viewerLoading.hidden=false; img.hidden=true;
+    stage.setAttribute('aria-busy','true');
     img.alt=item.alt || item.caption || '';
     caption.textContent=item.caption || '';
     count.textContent=`${activeIndex+1} / ${activeGallery.length}`;
     prev.disabled=next.disabled=activeGallery.length<2;
     img.src=source(item.src);
-    if(img.complete && img.naturalWidth){imageReady=true;requestAnimationFrame(fitImage);}
+    if(img.complete && img.naturalWidth) imageLoaded();
   }
   function openGallery(projectId,index,trigger) {
     const items=getGallery(projectId); if(!items.length) return;
@@ -178,8 +207,18 @@
     if(activeGallery.length>1){activeIndex=(activeIndex+delta+activeGallery.length)%activeGallery.length;showGalleryItem();}
   }
 
-  img.addEventListener('load',()=>{imageReady=true;viewerError.hidden=true;img.hidden=false;fitImage();});
-  img.addEventListener('error',()=>{imageReady=false;img.hidden=true;viewerError.hidden=false;applyTransform();});
+  function imageLoaded() {
+    if (!gallery.open) return;
+    imageReady=true; viewerError.hidden=true; viewerLoading.hidden=true;
+    img.hidden=false; stage.setAttribute('aria-busy','false');
+    requestAnimationFrame(fitImage);
+  }
+  img.addEventListener('load',imageLoaded);
+  img.addEventListener('error',()=>{
+    if (!gallery.open) return;
+    imageReady=false; img.hidden=true; viewerLoading.hidden=true; viewerError.hidden=false;
+    stage.setAttribute('aria-busy','false'); applyTransform();
+  });
   new ResizeObserver(()=>fitImage()).observe(stage);
   const localPoint=e=>{const r=stage.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top};};
   const pair=()=>{const [a,b]=[...points.values()];return {distance:Math.hypot(a.x-b.x,a.y-b.y),x:(a.x+b.x)/2,y:(a.y+b.y)/2};};
@@ -235,7 +274,7 @@
   modal.addEventListener('click',e=>{if(e.target===modal)modal.close();});
   // Native Escape is handled by the topmost dialog. Do not close both.
   lightboxClose.addEventListener('click',()=>gallery.close());
-  gallery.addEventListener('close',()=>{points.clear();drag=pinch=null;unlockPageIfDone();restoreFocus(galleryTrigger);});
+  gallery.addEventListener('close',()=>{points.clear();drag=pinch=null;imageReady=false;img.hidden=true;img.removeAttribute('src');viewerLoading.hidden=true;viewerError.hidden=true;stage.setAttribute('aria-busy','false');unlockPageIfDone();restoreFocus(galleryTrigger);});
   prev.addEventListener('click',()=>stepImage(-1));
   next.addEventListener('click',()=>stepImage(1));
   zoomIn.addEventListener('click',()=>zoomTo(scale*1.5));
