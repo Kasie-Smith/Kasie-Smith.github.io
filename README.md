@@ -39,3 +39,9 @@ The public portfolio contains TextureForge screenshots and a description of the 
 - Open project cards, image galleries, résumé PDFs and contact/navigation links. Confirm every gallery image opens; test zoom, swipe, pan, Escape/Close, and modal scrolling.
 - Confirm the site contains only intended public media and code.
 - Inspect `git status` and `git diff`. Commit the intended files to the preview branch only; merge into the GitHub Pages publishing branch when approved.
+
+## Portfolio analytics
+
+The optional GA4 tag is loaded only after visitor opt-in on the production HTTPS hostname. Localhost and other hosts do not send analytics. Advertising-related consent is denied, and no visitor identifier, email address, résumé filename, form text or raw link URL is passed in custom events. Page locations are canonicalized and referrers are reduced to origins. Keep Enhanced Measurement disabled in the web stream to prevent automatic link/form interaction collection; the site sends its own page view and explicit interaction events.
+
+Custom events: `project_open` and `gallery_open` (parameter `project_id`); `resume_view` and `resume_download` (`resume_version`); `contact_click` and `contact_section_click` (`contact_method`). These are clicks/opens, not confirmed downloads, inquiries or job offers. Register event-scoped custom dimensions for the three parameters in GA4 to break down reports by value. Test Realtime after publishing and accepting analytics. Visitors who decline are not measured; reports are therefore incomplete by design.

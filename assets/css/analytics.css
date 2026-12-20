@@ -1,0 +1,15 @@
+/* Compact, non-modal consent panel matching the public portfolio. */
+#analytics-preferences[hidden], #analytics-status[hidden] { display:none !important; }
+.analytics-preferences { position:fixed; bottom: max(14px,env(safe-area-inset-bottom)); right: max(14px,env(safe-area-inset-right)); z-index:90; width:min(390px,calc(100vw - 28px)); max-height:calc(100dvh - 28px); overflow:auto; box-sizing:border-box; background:var(--panel,#fff); border:1px solid var(--line,#cddad5); border-radius:12px; box-shadow:0 8px 32px #153c3c25; padding:1rem; color:var(--ink,#153c3c); font-family:var(--sans,system-ui); line-height:1.5; }
+.analytics-preferences .analytics-heading { display:flex; align-items:center; justify-content:space-between; gap:0.6rem; }
+.analytics-preferences h2 { margin:0; font-size:1.04rem; letter-spacing:0; line-height:1.25; }
+.analytics-preferences p { margin:.45rem 0; font-size:.87rem; color:var(--muted,#46615d); }
+.analytics-preferences a { color:var(--teal-dark,#17675f); text-decoration:underline; }
+.analytics-choice-row { display:grid; grid-template-columns:1fr 1fr; gap:.55rem; margin-top:.75rem; }
+.analytics-choice-row button { border:1px solid var(--teal-dark,#17675f); border-radius:7px; background:var(--panel-2,#edf8f4); color:var(--ink,#153c3c); font:700 .88rem/1.3 var(--sans,system-ui); min-height:44px; padding:.6rem .4rem; cursor:pointer; }
+.analytics-choice-row button:hover,.analytics-choice-row button:focus-visible { background:var(--mint,#d5f0e6); }
+.analytics-choice-row button:disabled { opacity:.5; cursor:not-allowed; }
+.analytics-dismiss { background:none; border:0; color:var(--teal-dark,#17675f); cursor:pointer; font-size:1.45rem; width:44px; min-height:44px; padding:0; line-height:1; margin:-.45rem -.45rem -.45rem 0; }
+.analytics-settings { background:transparent; border:none; color:var(--teal-dark,#17675f); font:inherit; text-decoration:underline; cursor:pointer; min-height:44px; padding:.3rem .55rem; }
+.analytics-footer-actions { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:.15rem .75rem; }
+@media(max-width:600px) { .analytics-preferences { left:14px; right:14px; width:auto; } }
