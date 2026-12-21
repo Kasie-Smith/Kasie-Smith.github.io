@@ -257,3 +257,16 @@ button.case-cover-image{cursor:zoom-in}
 /* Preserve the full widescreen TextureForge cover at every breakpoint. */
 .project-card--feature[data-project="textureforge"] .project-cover {aspect-ratio:16/9;min-height:0;height:auto;align-self:center}
 .case-header[data-project="textureforge"] .case-cover-image {aspect-ratio:16/9}
+
+
+/* Role-specific résumé PDFs: one document per discipline. */
+#resume .resume-card-copy{display:flex;flex-direction:column;flex:1;min-width:0}
+#resume .resume-card-actions{margin-top:auto}
+@media (min-width:641px){
+  #resume .resume-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #resume .resume-preview img{height:200px;width:auto;max-width:100%;object-fit:contain}
+  #resume .resume-card{display:flex;flex-direction:column;min-width:0}
+}
+@media (min-width:1140px){
+  #resume .resume-cards{grid-template-columns:repeat(4,minmax(0,1fr))}
+}

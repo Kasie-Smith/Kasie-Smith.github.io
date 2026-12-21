@@ -128,7 +128,11 @@
   const resumePaths = new Map([
     ['/assets/documents/Kasie-Smith-Resume-Visual.pdf','visual'],
     ['/assets/documents/Kasie-Smith-Resume-Print.pdf','print'],
-    ['/assets/documents/Kasie-Smith-Resume-ATS.pdf','ats']
+    ['/assets/documents/Kasie-Smith-Resume-ATS.pdf','ats'],
+    ['/assets/documents/Kasie-Smith-Technical-Artist-Resume.pdf','technical_artist'],
+    ['/assets/documents/Kasie-Smith-Environment-Level-Designer-Resume.pdf','environment_level_designer'],
+    ['/assets/documents/Kasie-Smith-3D-Asset-Artist-Resume.pdf','3d_asset_artist'],
+    ['/assets/documents/Kasie-Smith-Game-Production-Resume.pdf','game_production']
   ]);
   document.addEventListener('click',e=>{
     if (!permitted() || !(e.target instanceof Element)) return;
